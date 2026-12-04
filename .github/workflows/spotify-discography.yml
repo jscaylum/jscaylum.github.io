@@ -31,7 +31,7 @@ jobs:
       - name: Stage public files
         run: |
           mkdir -p "$SITE_DIR/gallery"
-          cp index.html jscaylum-logo.png spotify-logo.svg dream.css dream.js dream-sky.jpg "$SITE_DIR/"
+          cp index.html jscaylum-logo.png spotify-logo.svg dream.css dream.js dream-sky.jpg favicon-16x16.png favicon-32x32.png apple-touch-icon.png pwa-192x192.png pwa-512x512.png site.webmanifest "$SITE_DIR/"
           rsync -a --exclude='.*' --exclude='*.py' gallery/ "$SITE_DIR/gallery/"
 
       - name: Sync Spotify catalog
