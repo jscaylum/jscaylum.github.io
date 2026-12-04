@@ -7,6 +7,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  try {
+    const savedScroll = sessionStorage.getItem('jsc-dream-scroll');
+    if (savedScroll !== null) {
+      sessionStorage.removeItem('jsc-dream-scroll');
+      if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+        const scroll = Number(savedScroll);
+        window.dreamRewindScroll = Number.isFinite(scroll) ? Math.max(0, scroll) : 0;
+        document.documentElement.dataset.dream = 'rewind-pending';
+      }
+    }
+  } catch {
+    // The site can open normally when tab storage is unavailable.
+  }
+</script>
+<script src="dream.js" defer onerror="delete document.documentElement.dataset.dream"></script>
 <style>
   :root{
     --bg:#0e0c11;
@@ -440,7 +456,7 @@
     overflow:hidden;
     transition:transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
   }
-  .disco-card:hover{ transform:translateY(-8px); border-color:var(--rose-dim); box-shadow:0 20px 40px -18px rgba(232,130,156,0.35); }
+  a.disco-card:is(:hover,:focus-visible){ transform:translateY(-8px); border-color:var(--rose-dim); box-shadow:0 20px 40px -18px rgba(232,130,156,0.35); }
   .disco-art{
     position:relative;
     overflow:hidden;
@@ -450,8 +466,20 @@
   .disco-body{ padding:20px 22px 26px; }
   .disco-body .name{ font-family:'Fraunces',serif; font-style:italic; font-weight:500; font-size:1.1rem; margin-bottom:4px; }
   .disco-body .meta{ font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--rose-dim); }
+  .disco-art .cover-img{ object-fit:contain; }
+  .disco-source{
+    display:inline-flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:24px;
+    color:var(--ink-dim);
+    font-size:0.875rem;
+  }
+  .disco-source:hover{ color:var(--ink); }
+  .disco-source img{ width:82px; height:auto; }
 
-  /* cover play-button — links out to the real track/album on Apple Music */
+  /* Latest release cover play button */
   .cover-play{
     position:absolute;
     inset:0;
@@ -462,7 +490,6 @@
     transition:opacity 0.3s ease;
     background:linear-gradient(180deg, rgba(14,12,17,0.05), rgba(14,12,17,0.35));
   }
-  .disco-art:hover .cover-play,
   .ep-art:hover .cover-play{ opacity:1; }
   .cover-play .btn-circle{
     width:52px; height:52px;
@@ -473,7 +500,6 @@
     transform:scale(0.85);
     transition:transform 0.3s ease;
   }
-  .disco-art:hover .btn-circle,
   .ep-art:hover .btn-circle{ transform:scale(1); }
   .cover-play svg{ width:16px; height:16px; fill:#170f14; margin-left:2px; }
   @media (hover:none){
@@ -547,105 +573,54 @@
   .stat .num{ font-family:'Fraunces',serif; font-style:italic; font-size:1.9rem; color:var(--rose); }
   .stat .label{ font-size:0.72rem; color:var(--ink-faint); letter-spacing:0.06em; text-transform:uppercase; margin-top:4px; }
 
-  /* ---------------- MERCH ---------------- */
-  .merch-empty{
-    text-align:center;
-    max-width:420px;
-    margin:0 auto;
-    padding:64px 32px;
-    border:1px solid var(--line);
-    border-radius:18px;
-    background:
-      radial-gradient(ellipse 90% 70% at 30% 20%, rgba(168,155,217,0.10), transparent 60%),
-      radial-gradient(ellipse 80% 70% at 80% 85%, rgba(201,138,156,0.08), transparent 60%);
-  }
-  .merch-empty svg{
-    width:38px; height:38px;
-    stroke:var(--ink-faint);
-    fill:none;
-    margin-bottom:20px;
-  }
-  .merch-empty p{ color:var(--ink-dim); font-size:0.92rem; margin:0 auto 22px; font-weight:300; }
-
-  /* merch shop CTA — same shell as merch-empty, used once the store link is live */
-  .merch-live{
-    text-align:center;
-    max-width:420px;
-    margin:0 auto;
-    padding:64px 32px;
-    border:1px solid var(--line);
-    border-radius:18px;
-    background:
-      radial-gradient(ellipse 90% 70% at 30% 20%, rgba(168,155,217,0.10), transparent 60%),
-      radial-gradient(ellipse 80% 70% at 80% 85%, rgba(201,138,156,0.08), transparent 60%);
-  }
-  .merch-live svg{
-    width:38px; height:38px;
-    stroke:var(--ink-faint);
-    fill:none;
-    margin-bottom:20px;
-  }
-  .merch-live p{ color:var(--ink-dim); font-size:0.92rem; margin:0 auto 22px; font-weight:300; }
-
-  /* merch password modal */
-  .merch-password-overlay{
-    position:fixed;
-    inset:0;
-    z-index:9998;
+  /* ---------------- VINYL ---------------- */
+  .vinyl-teaser{
     display:grid;
-    place-items:center;
-    padding:24px;
-    opacity:0;
-    pointer-events:none;
-    transition:opacity 0.35s ease;
+    grid-template-columns:minmax(0,1fr) minmax(0,.82fr);
+    align-items:center;
+    gap:clamp(24px,5vw,72px);
+    padding:clamp(32px,7vw,88px);
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:radial-gradient(ellipse at 83% 60%, #33233f, transparent 66%), var(--bg-card);
   }
-  .merch-password-overlay::before{
+  .vinyl-copy .eyebrow{ color:var(--lavender); }
+  .vinyl-copy h2{
+    margin:10px 0 24px;
+    font-size:clamp(2.8rem,6.6vw,6rem);
+    font-style:italic;
+    line-height:.96;
+    text-wrap:balance;
+  }
+  .vinyl-record{
+    position:relative;
+    isolation:isolate;
+    width:min(100%,20rem);
+    aspect-ratio:1;
+    margin-inline:auto;
+    border:1px solid #4b3e52;
+    border-radius:50%;
+    background:
+      conic-gradient(from 24deg, transparent, #b5a0d738 19%, transparent 35% 53%, #cb83a835 64%, transparent 82%),
+      repeating-radial-gradient(circle, #211b28 0 1px, #111015 1.5px 3px, #322939 3.5px 4px);
+    box-shadow:0 24px 50px #09070db3, 0 0 55px #b69cde28, inset 0 0 14px #0e0b12;
+  }
+  .vinyl-record::before,
+  .vinyl-record::after{
     content:"";
     position:absolute;
-    inset:0;
-    background:rgba(14,12,17,0.82);
-    backdrop-filter:blur(4px);
-    -webkit-backdrop-filter:blur(4px);
+    border-radius:50%;
   }
-  .merch-password-overlay.is-visible{
-    opacity:1;
-    pointer-events:auto;
+  .vinyl-record::before{
+    inset:34%;
+    background:radial-gradient(circle, transparent 44%, #e3c1e044 45% 47%, transparent 48%),
+      linear-gradient(150deg,#bd9cc7,#573b62 70%);
+    box-shadow:0 0 0 4px #0b090f;
   }
-  .merch-password-card{
-    position:relative;
-    z-index:1;
-    max-width:380px;
-    width:100%;
-    text-align:center;
-    background:var(--bg-card);
-    border:1px solid var(--line-strong);
-    border-radius:20px;
-    padding:44px 36px;
-    transform:translateY(14px) scale(0.98);
-    transition:transform 0.4s cubic-bezier(0.2,0.8,0.2,1);
-  }
-  .merch-password-overlay.is-visible .merch-password-card{
-    transform:translateY(0) scale(1);
-  }
-  .merch-password-card .eyebrow{ margin-bottom:14px; }
-  .merch-password-value{
-    font-size:2.2rem;
-    font-style:italic;
-    color:var(--rose);
-    margin-bottom:14px;
-    letter-spacing:0.01em;
-  }
-  .merch-password-card p{
-    color:var(--ink-dim);
-    font-size:0.9rem;
-    font-weight:300;
-    margin-bottom:28px;
-  }
-  .merch-password-actions{
-    display:flex;
-    gap:12px;
-    justify-content:center;
-    flex-wrap:wrap;
+  .vinyl-record::after{ inset:48.8%; background:#0b090f; }
+  @media (max-width:620px){
+    .vinyl-teaser{ grid-template-columns:1fr; text-align:center; }
+    .vinyl-record{ width:min(76%,15rem); }
   }
 
   /* release promo popup */
@@ -1059,9 +1034,11 @@
     100% { filter:brightness(1); }
   }
 </style>
+<link rel="stylesheet" href="dream.css">
 </head>
 <body>
 
+<div id="dreamSite">
 <div class="track-reveal-overlay" id="trackRevealOverlay" aria-live="polite" aria-atomic="true">
   <div class="track-reveal-card">
     <div class="track-reveal-kicker" id="trackRevealKicker">new track</div>
@@ -1075,7 +1052,7 @@
     <ul class="navlinks" id="navLinks">
       <li><a href="#next-era">next up</a></li>
       <li><a href="#music">music</a></li>
-      <li><a href="#merch">merch</a></li>
+      <li><a href="#merch">vinyl</a></li>
       <li><a href="#about">about</a></li>
       <li><a href="#newsletter">updates</a></li>
     </ul>
@@ -1104,10 +1081,11 @@
       <p class="hero-tag">soft-spoken songs about everything that's <span class="display">hard</span> to say out loud.</p>
       <div class="hero-ctas">
         <a href="#music" class="btn btn-primary lc">listen now</a>
-        <a href="#merch" class="btn btn-outline lc">shop merch</a>
+        <a href="#merch" class="btn btn-outline lc">vinyl</a>
       </div>
     </div>
 
+    <button class="dream-signal" id="dreamSignal" type="button" aria-label="faint star" hidden></button>
     <div class="scroll-cue lc">scroll</div>
   </section>
 
@@ -1195,12 +1173,16 @@
       <div class="section-head">
         <div>
           <div class="eyebrow lc">discography</div>
-          <h2 class="display">everything so far</h2>
+          <h2 class="display">selected releases</h2>
         </div>
-        <p>from the first single to the latest ep — a year of falling apart and putting it back together.</p>
+        <p>from the first single to the latest release — songs about falling apart and putting it back together.</p>
       </div>
 
       <div class="disco-grid reveal" id="discoGrid"></div>
+      <a class="disco-source" href="https://open.spotify.com/artist/2kHjMhwByukNuZ6H170BGP" target="_blank" rel="noopener" aria-label="view jscaylum on Spotify">
+        <img src="spotify-logo.svg" width="823" height="225" alt="Spotify" loading="lazy">
+        <span>view artist profile</span>
+      </a>
     </div>
   </section>
 
@@ -1228,36 +1210,19 @@
     </div>
   </section>
 
-  <!-- MERCH -->
-  <section id="merch">
+  <!-- VINYL -->
+  <section id="merch" aria-labelledby="vinylTitle">
     <div class="wrap">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow lc">merch</div>
-          <h2 class="display">shop the era</h2>
+      <div class="vinyl-teaser reveal">
+        <div class="vinyl-copy">
+          <div class="eyebrow">vinyl</div>
+          <h2 class="display" id="vinylTitle">coming soon</h2>
+          <a href="#newsletter" class="btn btn-outline lc">get vinyl updates</a>
         </div>
-        <p>the shop is live — just still being finished, so it's under a password for now.</p>
-      </div>
-
-      <div class="merch-live reveal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l3 4-4 2v10H8V10L4 8l3-4z" stroke-width="1.1" stroke-linejoin="round"/><path d="M9 4a3 3 0 0 0 6 0" stroke-width="1.1"/></svg>
-        <p>the store's up on shopify while we finish setting it up — you'll need the password to peek in.</p>
-        <button type="button" class="btn btn-primary lc" id="merchShopBtn">shop merch</button>
+        <div class="vinyl-record" aria-hidden="true"></div>
       </div>
     </div>
   </section>
-
-  <div class="merch-password-overlay" id="merchPasswordOverlay" aria-hidden="true">
-    <div class="merch-password-card">
-      <div class="eyebrow lc">site password</div>
-      <div class="merch-password-value display">jscaylum</div>
-      <p>the shop's still in development — use that password to get in.</p>
-      <div class="merch-password-actions">
-        <button type="button" class="btn btn-outline lc" id="merchPasswordClose">cancel</button>
-        <a href="https://jscaylum.myshopify.com" target="_blank" rel="noopener" class="btn btn-primary lc" id="merchPasswordContinue">continue to shop</a>
-      </div>
-    </div>
-  </div>
 
   <!-- NEWSLETTER -->
   <section id="newsletter">
@@ -1265,7 +1230,7 @@
       <div class="tour-panel reveal">
         <div class="eyebrow lc" style="margin-bottom:14px;">stay updated</div>
         <h2 class="display">get it before anyone else.</h2>
-        <p>sign up for early access to new music, merch drops, and updates — straight to your inbox.</p>
+        <p>sign up for early access to new music, vinyl news, and updates — straight to your inbox.</p>
 
         <form class="signup" id="signupForm">
           <input type="email" name="email" placeholder="your email" required aria-label="email address">
@@ -1307,7 +1272,7 @@
         <div class="footer-col">
           <h4>explore</h4>
           <a href="#music">music</a>
-          <a href="#merch">merch</a>
+          <a href="#merch">vinyl</a>
           <a href="#about">about</a>
           <a href="#newsletter">updates</a>
         </div>
@@ -1361,6 +1326,26 @@
   </div>
 </div>
 
+</div><!-- dreamSite -->
+
+<section class="dream-scene" id="dreamScene" role="dialog" aria-modal="true" aria-labelledby="dreamHeading" aria-describedby="dreamCaption" hidden inert>
+  <div class="dream-vhs" aria-hidden="true">
+    <div class="dream-tracking"></div>
+    <span class="dream-tape-label">▶ PLAY</span>
+  </div>
+  <div class="dream-window" aria-hidden="true"></div>
+  <div class="dream-sky" aria-hidden="true">
+    <div class="dream-clouds"></div>
+    <div class="dream-stars"></div>
+    <div class="dream-dust"></div>
+  </div>
+  <div class="dream-words">
+    <h2 class="dream-title display" id="dreamHeading" tabindex="-1">new <em>beginnings</em></h2>
+    <p class="dream-caption" id="dreamCaption">coming soon</p>
+  </div>
+  <button class="dream-return" id="dreamReturn" type="button">back to site</button>
+</section>
+
 <script>
   // ======================================================================
   // SITE CONFIG — edit this whenever you want to change the album name,
@@ -1393,12 +1378,16 @@
   const RELEASE_DATE = new Date(2026, 9, 10, 0, 0, 0);
   const IS_LOCAL_PREVIEW = ['localhost', '127.0.0.1', '::1'].includes(location.hostname);
 
-  // The "everything so far" discography cards are Spotify-only by design
-  // (keeps things simple instead of mixing platforms). Paste each track's
-  // Spotify link here as you get it — the play button appears
-  // automatically once a link is filled in; until then, that card just
-  // shows the artwork with no play button.
-  const DISCOGRAPHY = [
+  const ISOLATION_RELEASE = {
+    name: 'isolation',
+    type: 'single',
+    year: '2026',
+    spotifyUrl: 'https://open.spotify.com/album/2jRznAMUqY2sh58HAddAOI',
+    artUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/45/b7/0b/45b70ba1-45e2-b860-0551-9df85aa0e40d/artwork.jpg/632x632bb.webp'
+  };
+
+  // Show these releases until the published Spotify catalog is available.
+  const FALLBACK_DISCOGRAPHY = [
     {
       name: 'butterfly',
       type: 'single',
@@ -1424,16 +1413,10 @@
       spotifyUrl: 'https://open.spotify.com/album/7zlpsKHelF4FDvkGYS3vmP',
       artUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0e/39/91/0e3991e2-3205-0f16-958d-c41ea8f9833f/artwork.jpg/632x632bb.webp'
     },
-    {
-      name: 'isolation',
-      type: 'single',
-      year: '2026',
-      spotifyUrl: 'https://open.spotify.com/album/5UvJidVCKQMgexoFuEWvAb',
-      artUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/45/b7/0b/45b70ba1-45e2-b860-0551-9df85aa0e40d/artwork.jpg/632x632bb.webp'
-    }
+    ISOLATION_RELEASE
   ];
 
-  const LATEST_RELEASE = DISCOGRAPHY[0];
+  const LATEST_RELEASE = FALLBACK_DISCOGRAPHY[0];
 
   const esc = (v) => String(v).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
 
@@ -1652,43 +1635,40 @@
     countdownCtaEl.innerHTML = '<span class="album-cta-placeholder lc">links coming soon</span>';
   }
 
-  // once the tracklist is fully revealed, add "THOUGHTS ARE HELL" to the
-  // "everything so far" discography grid — clickable once ALBUM.link is set,
-  // shown as an announced-but-not-yet-linked release until then.
   const discoGridEl = document.getElementById('discoGrid');
-  function addAlbumToDiscography() {
-    if (!discoGridEl || discoGridEl.querySelector('[data-album-card]')) return;
+  const releaseCountEl = document.getElementById('releaseCount');
+  // Clear this list to display the full Spotify catalog again.
+  const SELECTED_DISCOGRAPHY_RELEASES = [
+    { ...ALBUM_RELEASE, name: ALBUM.name },
+    ISOLATION_RELEASE
+  ];
+  let spotifyDiscography = null;
 
-    const listenUrl = ALBUM.link || ALBUM.spotifyUrl || ALBUM.appleMusicUrl;
-    const card = document.createElement('div');
-    card.className = 'disco-card';
-    card.setAttribute('data-album-card', '');
-
-    const playLink = listenUrl
-      ? `<a class="cover-play" href="${listenUrl}" target="_blank" rel="noopener" aria-label="listen to ${esc(ALBUM.name)}"><span class="btn-circle"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span></a>`
-      : '';
-
-    card.innerHTML = `
-      <div class="disco-art${ALBUM.spotifyUrl ? '' : ' cover-fallback'}">${playLink}<img class="cover-img" alt="${esc(ALBUM.name)} cover art" loading="lazy"${ALBUM.spotifyUrl ? ` data-spotify-url="${ALBUM.spotifyUrl}"` : ''}></div>
-      <div class="disco-body">
-        <div class="name">${esc(ALBUM.name)}</div>
-        <div class="meta">album · ${ALBUM.year}</div>
-      </div>
-    `;
-
-    discoGridEl.prepend(card);
-    const coverImg = card.querySelector('.cover-img');
-    if (coverImg && coverImg.dataset.spotifyUrl) loadSpotifyCover(coverImg);
-  }
-
-  function renderDiscography() {
+  function renderDiscography(phase) {
     if (!discoGridEl) return;
 
-    discoGridEl.innerHTML = '';
+    const catalog = [...(spotifyDiscography || FALLBACK_DISCOGRAPHY)];
+    // Keep the pre-release card once announced. After release, Spotify owns the list.
+    const showAnnouncedAlbum = phase !== 'reveal' && (!spotifyDiscography || Date.now() < RELEASE_DATE.getTime());
+    if (showAnnouncedAlbum && !catalog.some(release => release.spotifyUrl === ALBUM.spotifyUrl)) {
+      catalog.unshift({ ...ALBUM_RELEASE, name: ALBUM.name });
+    }
 
-    DISCOGRAPHY.forEach((release) => {
-      const card = document.createElement('div');
+    const releases = SELECTED_DISCOGRAPHY_RELEASES.length
+      ? SELECTED_DISCOGRAPHY_RELEASES
+        .filter(release => phase !== 'reveal' || release.spotifyUrl !== ALBUM.spotifyUrl)
+        .map(release => catalog.find(item => item.spotifyUrl === release.spotifyUrl) || release)
+      : catalog;
+    const cards = releases.map(release => {
+      const listenUrl = release.spotifyUrl || release.link || release.appleMusicUrl;
+      const card = document.createElement(listenUrl ? 'a' : 'div');
       card.className = 'disco-card';
+      if (listenUrl) {
+        card.href = listenUrl;
+        card.target = '_blank';
+        card.rel = 'noopener';
+        card.setAttribute('aria-label', `listen to ${release.name}${release.spotifyUrl ? ' on Spotify' : ''}`);
+      }
 
       const art = document.createElement('div');
       art.className = 'disco-art';
@@ -1696,56 +1676,59 @@
       const img = document.createElement('img');
       img.className = 'cover-img';
       img.loading = 'lazy';
-      img.alt = `${release.name} cover art`;
+      img.alt = '';
+      img.addEventListener('error', () => art.classList.add('cover-fallback'), { once: true });
 
+      art.appendChild(img);
       if (release.artUrl) {
+        img.addEventListener('load', () => img.classList.add('loaded'), { once: true });
         img.src = release.artUrl;
-        img.onload = () => img.classList.add('loaded');
-        img.onerror = () => art.classList.add('cover-fallback');
       } else if (release.spotifyUrl) {
         img.dataset.spotifyUrl = release.spotifyUrl;
+        loadSpotifyCover(img);
       } else {
         art.classList.add('cover-fallback');
       }
 
-      if (release.spotifyUrl) {
-        const playLink = document.createElement('a');
-        playLink.className = 'cover-play';
-        playLink.href = release.spotifyUrl;
-        playLink.target = '_blank';
-        playLink.rel = 'noopener';
-        playLink.setAttribute('aria-label', `listen to ${release.name} on spotify`);
-
-        playLink.innerHTML = '<span class="btn-circle"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8V4z"/></svg></span>';
-        art.appendChild(playLink);
-      }
-
-      art.appendChild(img);
-
       const body = document.createElement('div');
       body.className = 'disco-body';
       body.innerHTML = `
-        <div class="name">${release.name}</div>
-        <div class="meta">${release.type} · ${release.year}</div>
+        <div class="name">${esc(release.name)}</div>
+        <div class="meta">${esc(release.type)} · ${esc(release.year)}</div>
       `;
 
-      card.appendChild(art);
-      card.appendChild(body);
-      discoGridEl.appendChild(card);
+      card.append(art, body);
+      return card;
     });
 
-    document.querySelectorAll('.disco-art .cover-img[data-spotify-url]').forEach(loadSpotifyCover);
-  }
-
-  const releaseCountEl = document.getElementById('releaseCount');
-  function syncReleaseCount() {
+    discoGridEl.replaceChildren(...cards);
     if (releaseCountEl) {
-      releaseCountEl.textContent = String(DISCOGRAPHY.length);
+      releaseCountEl.textContent = String(catalog.filter(release => ['single', 'ep'].includes(release.type)).length);
     }
   }
 
-  renderDiscography();
-  syncReleaseCount();
+  async function loadSpotifyDiscography() {
+    if (!discoGridEl || location.protocol === 'file:') return;
+
+    let releases;
+    try {
+      const response = await fetch('./discography.json');
+      if (!response.ok) return;
+      releases = await response.json();
+    } catch {
+      return;
+    }
+
+    const spotifyAlbumUrl = /^https:\/\/open\.spotify\.com\/album\/[a-z\d]{22}$/i;
+    if (!Array.isArray(releases) || !releases.length || !releases.every(release =>
+      release && typeof release.name === 'string' && release.name.trim() &&
+      ['album', 'single', 'ep', 'compilation'].includes(release.type) &&
+      /^\d{4}$/.test(release.year) && spotifyAlbumUrl.test(release.spotifyUrl)
+    )) return;
+
+    spotifyDiscography = releases;
+    renderDiscography(getPhase(Date.now()));
+  }
 
   // release promo popup — once the album is out, ask visitors to post about it.
   // shows once per visitor (remembered in localStorage). add ?promo=1 to the
@@ -1759,7 +1742,8 @@
     try { localStorage.setItem(PROMO_KEY, '1'); } catch (e) {}
   }
   function openPromo() {
-    if (!promoOverlay) return;
+    const signal = document.getElementById('dreamSignal');
+    if (!promoOverlay || document.documentElement.dataset.dream || signal?.matches(':focus, .is-firing')) return;
     promoOverlay.classList.add('is-visible');
     promoOverlay.setAttribute('aria-hidden', 'false');
   }
@@ -1815,10 +1799,10 @@
     const now = Date.now();
     const phase = getPhase(now);
 
-    // only touch copy/DOM structure when the phase actually changes —
-    // avoids re-triggering things like the discography insert every tick
+    // Only update the page structure when the phase changes.
     if (phase !== lastPhase) {
       lastPhase = phase;
+      renderDiscography(phase);
       if (phase === 'reveal') {
         if (eyebrowEl) eyebrowEl.textContent = 'next up · unannounced';
         if (albumSubEl) albumSubEl.textContent = ALBUM.tagline;
@@ -1835,7 +1819,6 @@
         const mysteryTracklist = document.getElementById('mysteryTracklist');
         if (mysteryTracklist) mysteryTracklist.hidden = false;
         renderAlbumCtas();
-        addAlbumToDiscography();
       } else {
         if (eyebrowEl) eyebrowEl.textContent = 'nothing announced currently';
         if (albumSubEl) albumSubEl.textContent = 'new music coming soon.';
@@ -1846,7 +1829,6 @@
         if (countdownCtaEl) countdownCtaEl.innerHTML = '';
         if (trackRevealOverlay) trackRevealOverlay.classList.remove('is-visible');
         renderLatestRelease(ALBUM_RELEASE);
-        addAlbumToDiscography();
         schedulePromoPopup(false);
       }
     }
@@ -1870,6 +1852,7 @@
     }
   }
   renderPhase();
+  loadSpotifyDiscography();
   setInterval(renderPhase, 1000);
 
   // render mystery tracklist from ALBUM.tracks — live waterfall reveal.
@@ -2173,30 +2156,6 @@
       setTimeout(() => releaseCard.classList.remove('pulse'), 900);
     });
   });
-
-  // merch shop button — show the site password before sending people to the
-  // (still-in-development, password-protected) shopify store
-  const merchShopBtn = document.getElementById('merchShopBtn');
-  const merchPasswordOverlay = document.getElementById('merchPasswordOverlay');
-  const merchPasswordClose = document.getElementById('merchPasswordClose');
-  if (merchShopBtn && merchPasswordOverlay) {
-    const openMerchPassword = () => {
-      merchPasswordOverlay.classList.add('is-visible');
-      merchPasswordOverlay.setAttribute('aria-hidden', 'false');
-    };
-    const closeMerchPassword = () => {
-      merchPasswordOverlay.classList.remove('is-visible');
-      merchPasswordOverlay.setAttribute('aria-hidden', 'true');
-    };
-    merchShopBtn.addEventListener('click', openMerchPassword);
-    if (merchPasswordClose) merchPasswordClose.addEventListener('click', closeMerchPassword);
-    merchPasswordOverlay.addEventListener('click', (e) => {
-      if (e.target === merchPasswordOverlay) closeMerchPassword();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMerchPassword();
-    });
-  }
 
   // scroll reveal
   const io = new IntersectionObserver((entries) => {

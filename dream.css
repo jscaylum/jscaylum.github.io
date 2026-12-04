@@ -1,0 +1,409 @@
+:root{
+  --dream-duration:3000ms;
+  --dream-direction:normal;
+}
+
+.dream-signal{
+  position:absolute;
+  z-index:2;
+  right:max(1.25rem, calc((100% - 1180px) / 2 + 1.25rem));
+  bottom:clamp(5rem, 17svh, 11rem);
+  display:grid;
+  width:44px;
+  height:44px;
+  place-items:center;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:#c7a9fc;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.dream-signal::before{
+  content:'';
+  width:9px;
+  height:9px;
+  background:currentColor;
+  clip-path:polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  opacity:.36;
+  transition:opacity .35s, transform .35s;
+}
+
+.dream-signal:is(:hover,:focus-visible,.is-firing){
+  filter:drop-shadow(0 0 6px #b77cff);
+}
+
+.dream-signal:is(:hover,:focus-visible)::before{
+  opacity:1;
+  transform:scale(1.5);
+}
+
+.dream-signal::after{
+  content:'';
+  position:absolute;
+  inset:6px;
+  border:1px solid #ddbbff;
+  border-radius:50%;
+  opacity:0;
+  pointer-events:none;
+}
+
+.dream-signal.is-firing::before{ animation:dream-signal-flare .52s ease-out; }
+.dream-signal.is-firing::after{ animation:dream-signal-ripple .69s ease-out; }
+
+@keyframes dream-signal-flare{
+  0%{ opacity:1; transform:scale(1.2); }
+  28%{ opacity:1; transform:scale(2.6) rotate(18deg); background:#f8ecff; }
+}
+
+@keyframes dream-signal-ripple{
+  0%{ opacity:0; transform:scale(.2); }
+  18%{ opacity:.85; }
+  100%{ opacity:0; transform:scale(1.32); }
+}
+
+html[data-dream]{
+  overflow:hidden;
+  background:#10091c;
+}
+
+html[data-dream] body{
+  min-height:100svh;
+  background:radial-gradient(ellipse at 50% 45%, #28183e 0%, #140c23 46%, #08060f 100%);
+}
+
+html[data-dream] #dreamSite{
+  position:fixed;
+  z-index:1200;
+  inset:0;
+  overflow:hidden;
+  background:var(--bg);
+  transform:translate(0);
+}
+
+html[data-dream] #siteHeader{
+  top:var(--dream-scroll,0px);
+}
+
+html:is([data-dream="rewind-pending"],[data-dream="open"]) #dreamSite{
+  visibility:hidden;
+}
+
+[data-dream="returning"]{
+  --dream-direction:reverse;
+}
+
+.dream-scene{
+  position:fixed;
+  z-index:1201;
+  inset:0;
+  isolation:isolate;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  padding:0;
+  color:#f7efff;
+}
+
+.dream-vhs{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  opacity:0;
+  background:
+    linear-gradient(101deg, rgba(241,124,204,.10), transparent 28%, transparent 72%, rgba(96,133,251,.12)),
+    repeating-linear-gradient(0deg, rgba(0,0,0,.19) 0 1px, transparent 2px 4px);
+  box-shadow:inset 0 0 65px 12px rgba(8,4,20,.32);
+}
+
+.dream-tracking{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg, transparent 22%, rgba(158,117,239,.25) 22.25%, transparent 24% 70%, rgba(236,168,236,.22) 70.3%, transparent 71%);
+  transform:translateY(-18%);
+}
+
+.dream-tape-label{
+  position:absolute;
+  top:clamp(4.5rem, 15vh, 9rem);
+  left:clamp(1.5rem, 6vw, 5rem);
+  color:#eee2fd;
+  font:600 clamp(.9rem, 2vw, 1.45rem)/1 monospace;
+  letter-spacing:.14em;
+  text-shadow:1px 0 #ce76d2, -1px 0 #9099ec, 0 0 12px #291c4d;
+}
+
+.dream-window{
+  position:absolute;
+  width:clamp(8.5rem, 29vw, 21rem);
+  aspect-ratio:7 / 10;
+  overflow:hidden;
+  opacity:0;
+  background:
+    linear-gradient(150deg, rgba(35,15,73,.35), rgba(171,119,255,.12)),
+    url('dream-sky.jpg') 50% 52% / cover,
+    radial-gradient(ellipse at 50% 70%, #9c72d2, #2c1b57 68%, #130d2f);
+  border:clamp(3px, .46vw, 7px) solid #c8a8ff;
+  border-radius:50% 50% 5px 5px / 37% 37% 5px 5px;
+  box-shadow:
+    0 0 0 3px #362451, 0 0 28px 3px #a675ed,
+    0 0 100px 22px rgba(150,82,255,.44),
+    inset 0 0 36px rgba(216,188,255,.46);
+}
+
+.dream-window::before,
+.dream-window::after{
+  content:'';
+  position:absolute;
+  background:#a483d3;
+  opacity:.74;
+  box-shadow:0 0 8px #ceb0ff;
+}
+
+.dream-window::before{ inset:0 auto 0 calc(50% - 1px); width:2px; }
+.dream-window::after{ inset:51% 0 auto; height:2px; }
+
+.dream-sky{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 77%, #7c599f, #2b1d51 53%, #0f0a25);
+}
+
+.dream-clouds{
+  position:absolute;
+  inset:-7%;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(13,8,33,.27), transparent 70%),
+    linear-gradient(0deg, rgba(9,4,25,.34), transparent 30%),
+    url('dream-sky.jpg') center / cover;
+  animation:dream-cloud-drift 19s ease-in-out infinite alternate paused;
+}
+
+.dream-stars{
+  position:absolute;
+  inset:-8%;
+  background:
+    radial-gradient(circle at 12% 26%, #e4b4ff 0 1px, transparent 2.5px),
+    radial-gradient(circle at 19% 39%, #e6d2ff 0 .8px, transparent 2px),
+    radial-gradient(circle at 29% 17%, #f5defe 0 1px, transparent 2.5px),
+    radial-gradient(circle at 39% 27%, #f6e3ff 0 .9px, transparent 2px),
+    radial-gradient(circle at 53% 12%, #d2c5fa 0 1px, transparent 2px),
+    radial-gradient(circle at 55% 37%, #d2b7f4 0 .8px, transparent 2px),
+    radial-gradient(circle at 61% 22%, #fff1f9 0 1px, transparent 2.5px),
+    radial-gradient(circle at 72% 27%, #f5d0f2 0 1px, transparent 3px),
+    radial-gradient(circle at 79% 17%, #cab9f7 0 .8px, transparent 2px),
+    radial-gradient(circle at 87% 47%, #efe6fd 0 1px, transparent 2.5px),
+    radial-gradient(circle at 94% 28%, #f0d5ff 0 1px, transparent 3px);
+  animation:dream-star-drift 9s ease-in-out infinite alternate paused;
+}
+
+.dream-stars::after{
+  content:'';
+  position:absolute;
+  top:19%;
+  left:49%;
+  width:clamp(48px, 9vw, 128px);
+  height:1px;
+  background:linear-gradient(90deg, transparent, #d0acff 65%, #fff);
+  box-shadow:0 -1px 6px #d3afff9e;
+  opacity:0;
+  animation:dream-shooting-star 11s linear infinite paused;
+}
+
+.dream-dust{
+  position:absolute;
+  inset:-7%;
+  background:
+    radial-gradient(circle at 16% 68%, #edbdef 0 1px, #d394ea49 2px, transparent 4px),
+    radial-gradient(circle at 33% 78%, #dab3ff 0 1px, #d394ea38 2px, transparent 4px),
+    radial-gradient(circle at 51% 68%, #f5d0e9 0 1px, #e9aed34a 2px, transparent 4px),
+    radial-gradient(circle at 63% 73%, #ffcfec 0 1px, #e9aed34a 2px, transparent 4px),
+    radial-gradient(circle at 86% 62%, #e2c0ff 0 1.5px, #d394ea49 2px, transparent 4.5px),
+    radial-gradient(ellipse at 32% 78%, #cba2f63d, transparent 43%),
+    radial-gradient(ellipse at 77% 63%, #7d83f629, transparent 42%);
+  animation:dream-dust-rise 12s ease-in-out infinite alternate paused;
+}
+
+html[data-dream="open"] :is(.dream-clouds,.dream-stars,.dream-dust),
+html[data-dream="open"] .dream-stars::after{
+  animation-play-state:running;
+}
+
+@keyframes dream-cloud-drift{
+  from{ transform:translate3d(0,0,0) scale(1); }
+  to{ transform:translate3d(4.2%,-3.4%,0) scale(1.085); }
+}
+
+@keyframes dream-star-drift{
+  0%{ opacity:.4; transform:translate3d(0,0,0); }
+  46%{ opacity:.82; }
+  100%{ opacity:.56; transform:translate3d(-2.8%,2.2%,0); }
+}
+
+@keyframes dream-shooting-star{
+  0%,8%{ opacity:0; transform:translate(-55%,-20px) rotate(25deg) scaleX(.55); }
+  12%{ opacity:.9; }
+  23%,100%{ opacity:0; transform:translate(14vw,10vh) rotate(25deg) scaleX(1); }
+}
+
+@keyframes dream-dust-rise{
+  from{ opacity:.32; transform:translate3d(0,1%,0); }
+  52%{ opacity:.85; }
+  to{ opacity:.43; transform:translate3d(-5%,-7%,0) scale(1.045); }
+}
+
+.dream-words{
+  position:relative;
+  width:min(100%, 72rem);
+  padding:1.5rem;
+  text-align:center;
+}
+
+.dream-title{
+  font-size:clamp(3.55rem, 10vw, 9rem);
+  line-height:.91;
+  letter-spacing:-.065em;
+  font-weight:400;
+  text-wrap:balance;
+  text-shadow:0 0 32px rgba(188,147,244,.58), 0 6px 34px #1b103b;
+}
+
+.dream-title em{
+  color:#e4cdff;
+  font-weight:300;
+}
+
+.dream-title:focus{ outline:none; }
+
+.dream-caption{
+  margin-top:clamp(1.35rem, 3vw, 2.25rem);
+  font-size:.875rem;
+  font-weight:600;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  text-shadow:0 2px 12px #160a38;
+}
+
+.dream-return{
+  position:absolute;
+  bottom:max(1.5rem, env(safe-area-inset-bottom));
+  padding:.7rem 1rem;
+  border:1px solid rgba(230,210,255,.34);
+  border-radius:99px;
+  background:rgba(17,10,38,.66);
+  color:#f7efff;
+  font:inherit;
+  font-size:.875rem;
+  cursor:pointer;
+  transition:background .2s;
+}
+
+.dream-return:hover{ background:#352350; }
+html:not([data-dream="open"]) .dream-return{ visibility:hidden; }
+
+html:is([data-dream="entering"],[data-dream="returning"]) #dreamSite{
+  animation:dream-website var(--dream-duration) linear var(--dream-direction) both;
+}
+
+html:is([data-dream="entering"],[data-dream="returning"]) .dream-vhs{
+  animation:dream-vhs var(--dream-duration) linear var(--dream-direction) both;
+}
+
+html:is([data-dream="entering"],[data-dream="returning"]) .dream-tracking{
+  animation:dream-tracking var(--dream-duration) linear var(--dream-direction) both;
+}
+
+html:is([data-dream="entering"],[data-dream="returning"]) .dream-window{
+  animation:dream-window-flight var(--dream-duration) linear var(--dream-direction) both;
+}
+
+html:is([data-dream="entering"],[data-dream="returning"]) .dream-sky{
+  animation:dream-sky-arrival var(--dream-duration) linear var(--dream-direction) both;
+}
+
+html:is([data-dream="entering"],[data-dream="returning"]) .dream-words{
+  animation:dream-title-arrival var(--dream-duration) linear var(--dream-direction) both;
+}
+
+@keyframes dream-website{
+  0%{ transform:translate(0); opacity:1; filter:none; }
+  5%{ transform:translateX(-.6vw) skewX(-.6deg) scale(1.015); filter:saturate(.8); }
+  9%{ transform:translateX(.4vw) skewX(.35deg) scale(1.01); filter:saturate(1.12); }
+  15%{ transform:translate(0); border-radius:0; }
+  35%{
+    transform:scale(.58);
+    border-radius:3.2vw / 3.8vh;
+    opacity:1;
+    box-shadow:0 0 0 .9vw #302442, 0 0 0 1.2vw #160e25, 0 0 80px rgba(151,97,222,.44);
+    filter:saturate(.9);
+    animation-timing-function:cubic-bezier(.55,.03,.27,1);
+  }
+  55%,100%{
+    transform:translate(-12vw, 19vh) scale(.22);
+    border-radius:4vw / 4vh;
+    opacity:0;
+    box-shadow:0 0 0 .9vw #302442, 0 0 0 1.2vw #160e25, 0 0 80px rgba(151,97,222,.44);
+  }
+}
+
+@keyframes dream-vhs{
+  0%{ opacity:0; transform:none; }
+  6%{ opacity:.85; transform:translateX(-.6vw) skewX(-.6deg) scale(1.015); }
+  9%{ transform:translateX(.4vw) skewX(.35deg) scale(1.01); }
+  15%{ transform:none; border-radius:0; }
+  35%{
+    opacity:.92;
+    transform:scale(.58);
+    border-radius:3.2vw / 3.8vh;
+    animation-timing-function:cubic-bezier(.55,.03,.27,1);
+  }
+  55%,100%{ opacity:0; transform:translate(-12vw, 19vh) scale(.22); border-radius:4vw / 4vh; }
+}
+
+@keyframes dream-tracking{
+  0%{ transform:translateY(-18%); }
+  12%{ transform:translateY(14%); }
+  35%,100%{ transform:translateY(38%); }
+}
+
+@keyframes dream-window-flight{
+  0%,33%{ opacity:0; transform:translate(13vw, -7vh) scale(.46); }
+  54%{
+    opacity:1; transform:translateY(1vh) scale(.94);
+    animation-timing-function:cubic-bezier(.58,.04,.82,.75);
+  }
+  69%{ opacity:.95; transform:scale(4.8); }
+  76%,100%{ opacity:0; transform:scale(8); }
+}
+
+@keyframes dream-sky-arrival{
+  0%,61%{ opacity:0; transform:scale(1.35); }
+  78%{ opacity:1; animation-timing-function:ease-out; }
+  100%{ opacity:1; transform:scale(1); }
+}
+
+@keyframes dream-title-arrival{
+  0%,73%{ opacity:0; transform:translateY(1.1rem) scale(.93); filter:blur(7px); }
+  100%{ opacity:1; transform:none; filter:none; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .dream-signal.is-firing::before{
+    animation:none;
+    transform:none;
+    opacity:1;
+    color:#fff;
+  }
+  .dream-signal.is-firing::after,.dream-clouds,.dream-stars,.dream-stars::after,.dream-dust{
+    animation:none;
+  }
+  .dream-stars,.dream-dust{ opacity:.42; }
+
+  html:is([data-dream="entering"],[data-dream="returning"])
+  :is(#dreamSite,.dream-vhs,.dream-tracking,.dream-window,.dream-sky,.dream-words){
+    animation:none;
+  }
+}
