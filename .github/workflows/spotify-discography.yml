@@ -1,0 +1,75 @@
+name: Publish site and Spotify discography
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '27 5 * * *'
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.catalog.outputs.publish }}
+    env:
+      SITE_DIR: ${{ runner.temp }}/site
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Stage public files
+        run: |
+          mkdir -p "$SITE_DIR/gallery"
+          cp index.html jscaylum-logo.png spotify-logo.svg dream.css dream.js dream-sky.jpg "$SITE_DIR/"
+          rsync -a --exclude='.*' --exclude='*.py' gallery/ "$SITE_DIR/gallery/"
+
+      - name: Sync Spotify catalog
+        id: catalog
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+        run: |
+          if [[ -z "$SPOTIFY_CLIENT_ID" && -z "$SPOTIFY_CLIENT_SECRET" ]]; then
+            echo 'Spotify credentials are missing. The site will use its built-in discography.'
+            if [[ "$GITHUB_EVENT_NAME" == 'schedule' ]]; then
+              exit 0
+            fi
+          elif [[ -z "$SPOTIFY_CLIENT_ID" || -z "$SPOTIFY_CLIENT_SECRET" ]]; then
+            echo 'Set both SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET in repository secrets.'
+            exit 1
+          else
+            python3 scripts/sync_spotify_discography.py "$SITE_DIR/discography.json"
+          fi
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
+
+      - name: Upload site
+        if: steps.catalog.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ env.SITE_DIR }}
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
