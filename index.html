@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>jscaylum - Official Page</title>
+<title>jscaylum — bedroom-pop &amp; alternative pop artist</title>
+<meta name="description" content="jscaylum makes bedroom-pop and alternative pop for everything that's hard to say out loud.">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -190,6 +191,21 @@
       radial-gradient(ellipse 60% 50% at 50% 0%, rgba(168,155,217,0.14), transparent 60%),
       radial-gradient(ellipse 70% 60% at 50% 100%, rgba(201,138,156,0.10), transparent 60%);
   }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:.62;
+    background:
+      radial-gradient(circle at 12% 23%, rgba(242,236,230,.9) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 21% 68%, rgba(168,155,217,.9) 0 1px, transparent 2px),
+      radial-gradient(circle at 34% 15%, rgba(242,236,230,.72) 0 1px, transparent 1.7px),
+      radial-gradient(circle at 76% 18%, rgba(242,236,230,.86) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 88% 35%, rgba(168,155,217,.9) 0 1px, transparent 2px),
+      radial-gradient(circle at 82% 76%, rgba(242,236,230,.75) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 16% 84%, rgba(232,130,156,.72) 0 1px, transparent 2px);
+  }
 
   .hero-flower{
     position:absolute;
@@ -203,9 +219,9 @@
     animation:heroFlowerReveal 4s ease forwards;
   }
   .hero-flower path{
-    fill:rgba(232,130,156,.05);
+    fill:rgba(232,130,156,.08);
     stroke:var(--rose);
-    stroke-width:1.1;
+    stroke-width:1.4;
     stroke-linecap:round;
     stroke-linejoin:round;
     stroke-dasharray:1400;
@@ -215,7 +231,7 @@
   @keyframes heroFlowerDraw{ to{ stroke-dashoffset:0; } }
   @keyframes heroFlowerReveal{
     from{ opacity:0; transform:translate(-50%,-50%) scale(.96); }
-    to{ opacity:.3; transform:translate(-50%,-50%) scale(1); }
+    to{ opacity:.38; transform:translate(-50%,-50%) scale(1); }
   }
 
   .hero-content{ position:relative; z-index:1; }
@@ -249,6 +265,16 @@
     animation:riseIn 1s ease forwards 0.6s;
   }
   .hero-tag .display{ font-style:italic; color:var(--ink); }
+  .hero-genres{
+    margin-top:16px;
+    color:var(--lavender);
+    font-size:.72rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    opacity:0;
+    animation:riseIn 1s ease forwards .7s;
+  }
+  .hero-genres span{ padding:0 .55em; color:var(--rose); }
 
   .hero-ctas{
     margin-top:44px;
@@ -628,73 +654,6 @@
     .vinyl-record{ width:min(76%,15rem); }
   }
 
-  /* release promo popup */
-  .promo-overlay{
-    position:fixed;
-    inset:0;
-    z-index:9997;
-    display:grid;
-    place-items:center;
-    padding:24px;
-    opacity:0;
-    pointer-events:none;
-    transition:opacity 0.4s ease;
-  }
-  .promo-overlay::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:radial-gradient(circle at 50% 40%, rgba(156,78,158,0.30), rgba(14,12,17,0.92) 65%);
-    backdrop-filter:blur(4px);
-    -webkit-backdrop-filter:blur(4px);
-  }
-  .promo-overlay.is-visible{ opacity:1; pointer-events:auto; }
-  .promo-card{
-    position:relative;
-    z-index:1;
-    max-width:420px;
-    width:100%;
-    text-align:center;
-    background:var(--bg-card);
-    border:1px solid var(--line-strong);
-    border-radius:22px;
-    padding:48px 36px 34px;
-    box-shadow:0 30px 80px -20px rgba(232,130,156,0.30);
-    transform:translateY(16px) scale(0.97);
-    transition:transform 0.5s cubic-bezier(0.2,0.8,0.2,1);
-  }
-  .promo-overlay.is-visible .promo-card{ transform:translateY(0) scale(1); }
-  .promo-card .eyebrow{ margin-bottom:14px; color:var(--lavender); }
-  .promo-card h3{
-    font-size:clamp(1.7rem, 5vw, 2.2rem);
-    font-style:italic;
-    line-height:1.1;
-    margin-bottom:14px;
-  }
-  .promo-card h3 em{ color:var(--rose); font-style:italic; }
-  .promo-card p{
-    color:var(--ink-dim);
-    font-size:0.95rem;
-    font-weight:300;
-    margin-bottom:28px;
-  }
-  .promo-actions{ display:flex; flex-direction:column; gap:12px; }
-  .promo-actions .btn{ justify-content:center; width:100%; }
-  .promo-thanks{ display:none; }
-  .promo-card.is-yes .promo-ask{ display:none; }
-  .promo-card.is-yes .promo-thanks{ display:block; }
-  .promo-close-link{
-    display:inline-block;
-    margin-top:16px;
-    background:none;
-    border:none;
-    color:var(--ink-faint);
-    font-size:0.78rem;
-    cursor:pointer;
-    font-family:'Manrope',sans-serif;
-  }
-  .promo-close-link:hover{ color:var(--ink); }
-
   /* ---------------- TOUR / NEWSLETTER ---------------- */
   .tour-panel{
     background:linear-gradient(155deg, rgba(168,155,217,0.10), rgba(201,138,156,0.08));
@@ -820,6 +779,84 @@
       var(--bg-alt);
     border-top:1px solid var(--line);
     border-bottom:1px solid var(--line);
+  }
+  .next-era-section{
+    padding:clamp(72px,10vw,128px) 0;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 56% 80% at 50% 0%, rgba(168,155,217,.12), transparent 72%),
+      var(--bg-alt);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .next-era-inner{
+    position:relative;
+    display:grid;
+    justify-items:center;
+    gap:14px;
+    min-height:130px;
+    text-align:center;
+  }
+  .next-era-inner::before{
+    content:"";
+    position:absolute;
+    inset:-50%;
+    pointer-events:none;
+    opacity:.42;
+    background:
+      radial-gradient(circle at 17% 49%, #f2ece6 0 1px, transparent 2px),
+      radial-gradient(circle at 29% 21%, #a89bd9 0 1px, transparent 2px),
+      radial-gradient(circle at 72% 31%, #f2ece6 0 1px, transparent 2px),
+      radial-gradient(circle at 84% 61%, #e8829c 0 1px, transparent 2px),
+      radial-gradient(circle at 55% 78%, #f2ece6 0 1px, transparent 2px);
+  }
+  .next-era-inner > *{ position:relative; }
+  .next-era-stars{
+    color:var(--lavender);
+    font-size:1.1rem;
+    letter-spacing:.85em;
+    padding-left:.85em;
+    text-shadow:0 0 20px rgba(168,155,217,.7);
+  }
+  .next-era-note{
+    color:var(--ink-faint);
+    font-size:.68rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+  }
+  .screen-texture{
+    position:fixed;
+    inset:0;
+    z-index:99;
+    pointer-events:none;
+    opacity:.28;
+    mix-blend-mode:screen;
+    background:
+      radial-gradient(circle at 9% 31%, rgba(242,236,230,.85) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 28% 72%, rgba(168,155,217,.8) 0 1px, transparent 2px),
+      radial-gradient(circle at 57% 19%, rgba(242,236,230,.75) 0 1px, transparent 1.8px),
+      radial-gradient(circle at 79% 59%, rgba(232,130,156,.8) 0 1px, transparent 2px),
+      radial-gradient(circle at 94% 14%, rgba(242,236,230,.78) 0 1px, transparent 1.8px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px);
+  }
+  .screen-texture::before,
+  .screen-texture::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+  .screen-texture::before{
+    background:radial-gradient(ellipse at center, transparent 45%, rgba(4,3,8,.28) 100%);
+  }
+  .screen-texture::after{
+    inset:-25% 0 auto;
+    height:22%;
+    background:linear-gradient(180deg, transparent, rgba(205,186,255,.035), transparent);
+    animation:screenSweep 18s linear infinite;
+  }
+  @keyframes screenSweep{
+    to{ transform:translateY(570%); }
   }
   .countdown-header{
     position:relative;
@@ -1043,19 +1080,13 @@
 </head>
 <body>
 
+<div class="screen-texture" aria-hidden="true"></div>
 <div id="dreamSite">
-<div class="track-reveal-overlay" id="trackRevealOverlay" aria-live="polite" aria-atomic="true">
-  <div class="track-reveal-card">
-    <div class="track-reveal-kicker" id="trackRevealKicker">new track</div>
-    <div class="track-reveal-name" id="trackRevealName">butterfly</div>
-  </div>
-</div>
-
 <header id="siteHeader">
   <nav class="wrap">
     <a href="#top" class="logo" aria-label="jscaylum — back to top"><span class="sr-only">jscaylum</span></a>
     <ul class="navlinks" id="navLinks">
-      <li><a href="#next-era">next up</a></li>
+      <li><a href="#next-era">between eras</a></li>
       <li><a href="#music">music</a></li>
       <li><a href="#merch">vinyl</a></li>
       <li><a href="#about">about</a></li>
@@ -1083,7 +1114,8 @@
     <div class="hero-content">
       <div class="hero-eyebrow lc" id="latestReleaseEyebrow">latest release · butterfly</div>
       <h1 class="display">jsc<em>ay</em>lum</h1>
-      <p class="hero-tag">soft-spoken songs about everything that's <span class="display">hard</span> to say out loud.</p>
+      <p class="hero-tag">bedroom-pop and alternative pop for everything that's <span class="display">hard</span> to say out loud.</p>
+      <p class="hero-genres">bedroom-pop <span aria-hidden="true">✦</span> alternative pop <span aria-hidden="true">✦</span> songwriter</p>
       <div class="hero-ctas">
         <a href="#music" class="btn btn-primary lc">listen now</a>
         <a href="#merch" class="btn btn-outline lc">vinyl</a>
@@ -1103,34 +1135,11 @@
     </div>
   </div>
 
-  <!-- TEASER: THOUGHTS ARE HELL -->
-  <section class="countdown-section" id="next-era">
-    <div class="countdown-header">
-      <svg class="countdown-wing" viewBox="0 0 400 300" aria-hidden="true">
-        <path d="M200 150 C160 90 80 70 40 100 C60 150 120 180 200 150Z"/>
-        <path d="M200 150 C240 90 320 70 360 100 C340 150 280 180 200 150Z"/>
-        <path d="M200 150 C170 190 120 210 90 200 C100 230 150 240 200 150Z"/>
-        <path d="M200 150 C230 190 280 210 310 200 C300 230 250 240 200 150Z"/>
-        <line x1="200" y1="150" x2="200" y2="200"/>
-      </svg>
-      <div class="wrap countdown-inner">
-        <div class="eyebrow lc" id="countdownEyebrow">next up · unannounced</div>
-        <h2 class="display" id="albumTitle">thoughts are <em style="font-style:italic;color:var(--rose)">hell</em></h2>
-        <p class="sub" id="albumSub">an album. 12 songs, for now. no release date yet.</p>
-
-        <div class="countdown-grid" id="countdownGrid">
-          <div class="countdown-unit"><div class="val">??</div><div class="lbl">days</div></div>
-          <div class="countdown-unit"><div class="val">??</div><div class="lbl">hours</div></div>
-          <div class="countdown-unit"><div class="val">??</div><div class="lbl">mins</div></div>
-          <div class="countdown-unit"><div class="val">??</div><div class="lbl">secs</div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="wrap">
-      <div class="mystery-tracklist" id="mysteryTracklist" aria-label="thoughts are hell tracklist, mostly unrevealed"></div>
-
-      <div id="countdownCta" class="countdown-cta" aria-live="polite"></div>
+  <section class="next-era-section" id="next-era" aria-label="Next era">
+    <div class="wrap next-era-inner">
+      <div class="eyebrow lc">between eras</div>
+      <div class="next-era-stars" aria-hidden="true">✦ · ❀ · ✦</div>
+      <p class="next-era-note">no announcements</p>
     </div>
   </section>
 
@@ -1202,7 +1211,7 @@
         </div>
         <div class="about-copy reveal">
           <div class="eyebrow lc">about</div>
-          <p>a sixteen-year-old songwriter turning growing pains into pop songs.</p>
+          <p>a bedroom-pop and alternative-pop artist turning growing pains into honest pop songs.</p>
           <p>jscaylum grew up around music — performing before he could really explain why he loved it. what started as pretending to host a show for his dad became writing songs of his own about the things that are hardest to say out loud: isolation, self-doubt, heartbreak, and the slow, unglamorous work of feeling okay again.</p>
           <p>his sound sits somewhere between whispered, bedroom-pop confession and glossy, hook-driven pop — the kind of music built for crying in your room one minute and dancing around it the next. his 2026 ep, <em class="display">he loves me, not</em>, traces a single relationship from warning signs to acceptance in five songs.</p>
           <div class="stat-row">
@@ -1221,7 +1230,7 @@
       <div class="vinyl-teaser reveal">
         <div class="vinyl-copy">
           <div class="eyebrow">vinyl</div>
-          <h2 class="display" id="vinylTitle">coming soon</h2>
+          <h2 class="display" id="vinylTitle">for the slow spins</h2>
           <a href="#newsletter" class="btn btn-outline lc">get vinyl updates</a>
         </div>
         <div class="vinyl-record" aria-hidden="true"></div>
@@ -1307,30 +1316,6 @@
   </div>
 </footer>
 
-<div class="promo-overlay" id="promoOverlay" role="dialog" aria-modal="true" aria-labelledby="promoTitle" aria-hidden="true">
-  <div class="promo-card" id="promoCard">
-    <div class="promo-ask">
-      <div class="eyebrow lc">it's out now</div>
-      <h3 class="display" id="promoTitle">thoughts are <em>hell</em> is finally here.</h3>
-      <p>every post, story and repost helps more than you'd think. would you share it with your people?</p>
-      <div class="promo-actions">
-        <button type="button" class="btn btn-primary lc" id="promoYes">i will</button>
-        <button type="button" class="btn btn-outline lc" id="promoNo">no, but i'll listen</button>
-      </div>
-    </div>
-    <div class="promo-thanks">
-      <div class="eyebrow lc">thank you</div>
-      <h3 class="display">you're the <em>best</em>.</h3>
-      <p>tag <strong>@jscaylum</strong> so it can get reposted. here's a caption to paste in.</p>
-      <div class="promo-actions">
-        <button type="button" class="btn btn-primary lc" id="promoCopy">copy caption</button>
-        <a href="https://www.tiktok.com/@jscaylum" target="_blank" rel="noopener" class="btn btn-outline lc">open tiktok</a>
-      </div>
-      <button type="button" class="promo-close-link lc" id="promoDone">close</button>
-    </div>
-  </div>
-</div>
-
 </div><!-- dreamSite -->
 
 <section class="dream-scene" id="dreamScene" role="dialog" aria-modal="true" aria-labelledby="dreamHeading" aria-describedby="dreamCaption" hidden inert>
@@ -1346,7 +1331,7 @@
   </div>
   <div class="dream-words">
     <h2 class="dream-title display" id="dreamHeading" tabindex="-1">new <em>beginnings</em></h2>
-    <p class="dream-caption" id="dreamCaption">coming soon</p>
+    <p class="dream-caption" id="dreamCaption">bedroom-pop · alternative pop</p>
   </div>
   <button class="dream-return" id="dreamReturn" type="button">back to site</button>
 </section>
@@ -1372,14 +1357,7 @@
   // the "sign up works" section further down for setup notes).
   const SIGNUP_EMAIL = "jscaylum@gmail.com";
 
-  // The exact moment the LAST track reveals — each visitor's own local
-  // midnight on Sept 19, 2026 (a UK fan and a US fan will each see their
-  // own midnight tick over).
-  const REVEAL_DEADLINE = new Date(2026, 8, 19, 0, 0, 0);
-
-  // The album release date — each visitor's own local midnight on
-  // Oct 10, 2026. Once REVEAL_DEADLINE passes (tracklist fully revealed),
-  // the big countdown automatically switches to count down to this instead.
+  // The album release date — each visitor's own local midnight on Oct 10, 2026.
   const RELEASE_DATE = new Date(2026, 9, 10, 0, 0, 0);
   const IS_LOCAL_PREVIEW = ['localhost', '127.0.0.1', '::1'].includes(location.hostname);
 
@@ -1513,58 +1491,26 @@
 
   const ALBUM = {
     name: "THOUGHTS ARE HELL",
-    tagline: "an album. 12 songs. full tracklist out by sept 19.",
-    preSaveUrl: "https://distrokid.com/hyperfollow/jscaylum/thoughts-are-hell-2",
-    // Once you have the album links, paste them here. They will appear in the
-    // countdown CTA and the album discography card automatically.
     appleMusicUrl: null,
     spotifyUrl: "https://open.spotify.com/album/3KdB7DvQPcRqq89t8AJk0p",
-    // Keep this as the general album link when you have a preferred platform.
-    // It's used by the discography card when present.
     link: null,
     year: "2026",
-    // One entry per track, in order.
-    // - permanentlyRevealed: true for tracks already out in the world
-    //   (like "butterfly", already a released single) — these never hide.
-    // - name: fill this in whenever you know it, even weeks early. It
-    //   stays hidden until its scheduled reveal time passes, then flips
-    //   automatically — you don't need to be online when it happens.
-    //   Leave name: null for tracks that aren't confirmed/placed yet
-    //   ("[new song]" slots) — they'll just show "untitled" once revealed
-    //   until you swap in a real name.
-    // - Reveal timing is automatic: tracks reveal one every minute,
-    //   working backward from REVEAL_DEADLINE, so the very last
-    //   still-hidden track reveals exactly at the deadline.
-    // - Order matters here — if the tracklist order changes, just
-    //   reorder these entries to match. The reveal schedule (and each
-    //   track's position number) will update automatically.
     tracks: [
-      { name: "<3 (intro)",                permanentlyRevealed: false },
-      { name: "butterfly",                 permanentlyRevealed: true  },
-      { name: "i wanna be",                permanentlyRevealed: false },
-      { name: "keep it going",             permanentlyRevealed: false },
-      { name: "lonely",                    permanentlyRevealed: false },
-      { name: "make me worse (interlude)", permanentlyRevealed: false },
-      { name: "thoughts are hell",         permanentlyRevealed: false },
-      { name: "mask",                      permanentlyRevealed: false },
-      { name: "missing me",                permanentlyRevealed: false },
-      { name: "wish you were here",        permanentlyRevealed: false },
-      { name: "losing my mind",            permanentlyRevealed: false },
-      { name: "another world",             permanentlyRevealed: false }
+      { name: "<3 (intro)" },
+      { name: "butterfly" },
+      { name: "i wanna be" },
+      { name: "keep it going" },
+      { name: "lonely" },
+      { name: "make me worse (interlude)" },
+      { name: "thoughts are hell" },
+      { name: "mask" },
+      { name: "missing me" },
+      { name: "wish you were here" },
+      { name: "losing my mind" },
+      { name: "another world" }
     ]
   };
 
-  // compute a scheduled reveal Date for each non-permanent track: waterfall
-  // backward from REVEAL_DEADLINE in exact 1-minute steps, so the last
-  // scheduled track lands exactly on REVEAL_DEADLINE.
-  (function scheduleReveals() {
-    const scheduled = ALBUM.tracks.filter(t => !t.permanentlyRevealed);
-    scheduled.forEach((t, i) => {
-      const stepsFromEnd = (scheduled.length - 1) - i;
-      t.revealAt = new Date(REVEAL_DEADLINE.getTime() - stepsFromEnd * 60000);
-    });
-  })();
-  const albumRevealTrack = ALBUM.tracks.filter(t => !t.permanentlyRevealed).slice(-1)[0];
   const ALBUM_RELEASE = {
     name: ALBUM.name.toLowerCase(),
     type: 'album',
@@ -1579,65 +1525,9 @@
 
   renderLatestRelease(Date.now() >= RELEASE_DATE.getTime() ? ALBUM_RELEASE : LATEST_RELEASE);
 
-  function formatCountdown(ms) {
-    if (ms <= 0) return null;
-    const totalSec = Math.floor(ms / 1000);
-    const d = Math.floor(totalSec / 86400);
-    const h = Math.floor((totalSec % 86400) / 3600);
-    const m = Math.floor((totalSec % 3600) / 60);
-    const s = totalSec % 60;
-    if (d > 0) return `${d}d ${h}h`;
-    if (h > 0) return `${h}h ${m}m`;
-    if (m > 0) return `${m}m ${s}s`;
-    return `${s}s`;
-  }
-
-  // render album title (always the same — just the styling)
-  const albumTitleEl = document.getElementById('albumTitle');
-  if (albumTitleEl) {
-    const lower = ALBUM.name.toLowerCase();
-    const splitAt = lower.lastIndexOf(' ');
-    const firstPart = splitAt === -1 ? lower : lower.slice(0, splitAt);
-    const lastWord = splitAt === -1 ? '' : lower.slice(splitAt + 1);
-    albumTitleEl.innerHTML = lastWord
-      ? `${firstPart} <em style="font-style:italic;color:var(--rose)">${lastWord}</em>`
-      : `<em style="font-style:italic;color:var(--rose)">${lower}</em>`;
-  }
-
-  // three phases for the "next up" section:
-  //  1. before REVEAL_DEADLINE  — counting down to the tracklist fully revealing
-  //  2. REVEAL_DEADLINE to RELEASE_DATE — tracklist is out, counting down to release
-  //  3. after RELEASE_DATE — album is out
   function getPhase(now) {
     if (IS_LOCAL_PREVIEW) return 'release-countdown';
-    if (now < REVEAL_DEADLINE.getTime()) return 'reveal';
-    if (now < RELEASE_DATE.getTime()) return 'release-countdown';
-    return 'released';
-  }
-
-  const albumSubEl = document.getElementById('albumSub');
-  const eyebrowEl = document.getElementById('countdownEyebrow');
-  const countdownGridEl = document.getElementById('countdownGrid');
-  const countdownGridUnits = countdownGridEl ? countdownGridEl.querySelectorAll('.countdown-unit .val') : null;
-  const countdownCtaEl = document.getElementById('countdownCta');
-  const trackRevealOverlay = document.getElementById('trackRevealOverlay');
-
-  function renderAlbumCtas() {
-    if (!countdownCtaEl) return;
-
-    const buttons = [
-      { url: ALBUM.preSaveUrl, label: 'pre-save now', className: 'btn btn-primary lc' },
-      { url: ALBUM.appleMusicUrl, label: 'apple music', className: 'btn btn-primary lc' }
-    ].filter(item => item.url);
-
-    if (buttons.length) {
-      countdownCtaEl.innerHTML = buttons.map(item => `
-        <a href="${item.url}" target="_blank" rel="noopener" class="${item.className}">${item.label}</a>
-      `).join('');
-      return;
-    }
-
-    countdownCtaEl.innerHTML = '<span class="album-cta-placeholder lc">links coming soon</span>';
+    return now < RELEASE_DATE.getTime() ? 'release-countdown' : 'released';
   }
 
   const discoGridEl = document.getElementById('discoGrid');
@@ -1735,203 +1625,20 @@
     renderDiscography(getPhase(Date.now()));
   }
 
-  // release promo popup — once the album is out, ask visitors to post about it.
-  // shows once per visitor (remembered in localStorage). add ?promo=1 to the
-  // url to force it for testing.
-  const promoOverlay = document.getElementById('promoOverlay');
-  const promoCard = document.getElementById('promoCard');
-  const PROMO_KEY = 'jsc_release_promo_seen';
-  let promoScheduled = false;
-
-  function markPromoSeen() {
-    try { localStorage.setItem(PROMO_KEY, '1'); } catch (e) {}
-  }
-  function openPromo() {
-    const signal = document.getElementById('dreamSignal');
-    if (!promoOverlay || document.documentElement.dataset.dream || signal?.matches(':focus, .is-firing')) return;
-    promoOverlay.classList.add('is-visible');
-    promoOverlay.setAttribute('aria-hidden', 'false');
-  }
-  function closePromo() {
-    if (!promoOverlay) return;
-    promoOverlay.classList.remove('is-visible');
-    promoOverlay.setAttribute('aria-hidden', 'true');
-    markPromoSeen();
-  }
-  function schedulePromoPopup(force) {
-    if (promoScheduled || !promoOverlay) return;
-    let seen = false;
-    try { seen = localStorage.getItem(PROMO_KEY) === '1'; } catch (e) {}
-    if (seen && !force) return;
-    promoScheduled = true;
-    setTimeout(openPromo, 2500);
-  }
-
-  if (promoOverlay) {
-    const promoYes = document.getElementById('promoYes');
-    const promoNo = document.getElementById('promoNo');
-    const promoCopy = document.getElementById('promoCopy');
-    const promoDone = document.getElementById('promoDone');
-
-    if (promoYes) promoYes.addEventListener('click', () => {
-      markPromoSeen();
-      if (promoCard) promoCard.classList.add('is-yes');
-    });
-    if (promoNo) promoNo.addEventListener('click', () => {
-      closePromo();
-      const listenUrl = ALBUM.spotifyUrl || ALBUM.appleMusicUrl || ALBUM.link;
-      if (listenUrl) window.open(listenUrl, '_blank', 'noopener');
-    });
-    if (promoCopy) promoCopy.addEventListener('click', async () => {
-      const link = ALBUM.spotifyUrl || location.href;
-      const caption = `thoughts are hell by @jscaylum is out now — ${link} #jscaylum #thoughtsarehell`;
-      try {
-        await navigator.clipboard.writeText(caption);
-        promoCopy.textContent = 'copied';
-      } catch (e) {
-        promoCopy.textContent = 'copy failed — try again';
-      }
-    });
-    if (promoDone) promoDone.addEventListener('click', closePromo);
-    promoOverlay.addEventListener('click', (e) => { if (e.target === promoOverlay) closePromo(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePromo(); });
-
-    if (new URLSearchParams(location.search).get('promo') === '1') schedulePromoPopup(true);
-  }
-
   let lastPhase = null;
   function renderPhase() {
-    const now = Date.now();
-    const phase = getPhase(now);
+    const phase = getPhase(Date.now());
+    if (phase === lastPhase) return;
 
-    // Only update the page structure when the phase changes.
-    if (phase !== lastPhase) {
-      lastPhase = phase;
-      renderDiscography(phase);
-      if (phase === 'reveal') {
-        if (eyebrowEl) eyebrowEl.textContent = 'next up · unannounced';
-        if (albumSubEl) albumSubEl.textContent = ALBUM.tagline;
-        if (albumTitleEl) albumTitleEl.innerHTML = 'thoughts are <em style="font-style:italic;color:var(--rose)">hell</em>';
-        if (countdownGridEl) countdownGridEl.hidden = false;
-        const mysteryTracklist = document.getElementById('mysteryTracklist');
-        if (mysteryTracklist) mysteryTracklist.hidden = false;
-        if (countdownCtaEl) countdownCtaEl.innerHTML = '<a href="#newsletter" class="btn btn-primary lc">get notified</a>';
-      } else if (phase === 'release-countdown') {
-        if (eyebrowEl) eyebrowEl.textContent = 'coming october 10';
-        if (albumSubEl) albumSubEl.textContent = `the full album — out october 10, ${ALBUM.year}.`;
-        if (albumTitleEl) albumTitleEl.innerHTML = 'thoughts are <em style="font-style:italic;color:var(--rose)">hell</em>';
-        if (countdownGridEl) countdownGridEl.hidden = false;
-        const mysteryTracklist = document.getElementById('mysteryTracklist');
-        if (mysteryTracklist) mysteryTracklist.hidden = false;
-        renderAlbumCtas();
-      } else {
-        if (eyebrowEl) eyebrowEl.textContent = 'nothing announced currently';
-        if (albumSubEl) albumSubEl.textContent = 'new music coming soon.';
-        if (albumTitleEl) albumTitleEl.textContent = 'coming soon';
-        if (countdownGridEl) countdownGridEl.hidden = true;
-        const mysteryTracklist = document.getElementById('mysteryTracklist');
-        if (mysteryTracklist) mysteryTracklist.hidden = true;
-        if (countdownCtaEl) countdownCtaEl.innerHTML = '';
-        if (trackRevealOverlay) trackRevealOverlay.classList.remove('is-visible');
-        renderLatestRelease(ALBUM_RELEASE);
-        schedulePromoPopup(false);
-      }
-    }
-
-    // countdown grid: target depends on phase
-    const target = phase === 'reveal' ? REVEAL_DEADLINE.getTime() : RELEASE_DATE.getTime();
-    const ms = target - now;
-    if (countdownGridUnits) {
-      if (ms <= 0) {
-        countdownGridUnits.forEach(u => u.textContent = '00');
-      } else {
-        const totalSec = Math.floor(ms / 1000);
-        const d = Math.floor(totalSec / 86400);
-        const h = Math.floor((totalSec % 86400) / 3600);
-        const m = Math.floor((totalSec % 3600) / 60);
-        const s = totalSec % 60;
-        [d, h, m, s].forEach((v, i) => {
-          if (countdownGridUnits[i]) countdownGridUnits[i].textContent = String(v).padStart(2, '0');
-        });
-      }
+    lastPhase = phase;
+    renderDiscography(phase);
+    if (phase === 'released') {
+      renderLatestRelease(ALBUM_RELEASE);
     }
   }
   renderPhase();
   loadSpotifyDiscography();
-  setInterval(renderPhase, 1000);
-
-  // render mystery tracklist from ALBUM.tracks — live waterfall reveal.
-  // rows are built ONCE and then updated in place each tick (rather than
-  // wiped and rebuilt) so the reveal moment can actually transition
-  // smoothly instead of snapping instantly.
-  const mysteryTracklistEl = document.getElementById('mysteryTracklist');
-  const trackRevealKickerEl = document.getElementById('trackRevealKicker');
-  const trackRevealNameEl = document.getElementById('trackRevealName');
-
-  function triggerTrackReveal(trackName, rowEl, isAlbumReveal) {
-    if (!trackRevealOverlay || !trackRevealNameEl || !trackName || Date.now() >= RELEASE_DATE.getTime()) return;
-
-    if (trackRevealKickerEl) trackRevealKickerEl.textContent = isAlbumReveal ? 'album revealed' : 'new track';
-    trackRevealNameEl.textContent = isAlbumReveal ? 'pre-save album' : trackName;
-    trackRevealOverlay.classList.remove('is-visible');
-    void trackRevealOverlay.offsetWidth;
-    trackRevealOverlay.classList.add('is-visible');
-
-    clearTimeout(triggerTrackReveal.timeoutId);
-    triggerTrackReveal.timeoutId = setTimeout(() => {
-      trackRevealOverlay.classList.remove('is-visible');
-    }, 2400);
-  }
-
-  if (mysteryTracklistEl) {
-    mysteryTracklistEl.setAttribute('aria-label', `${ALBUM.name.toLowerCase()} tracklist, revealing gradually`);
-
-    const rows = ALBUM.tracks.map((t, i) => {
-      const num = String(i + 1).padStart(2, '0');
-      const row = document.createElement('div');
-      row.className = 'mystery-track';
-      row.innerHTML = `<span class="track-num">${num}</span><span class="track-name">???</span><span class="track-countdown"></span>`;
-      mysteryTracklistEl.appendChild(row);
-      return {
-        track: t,
-        nameEl: row.querySelector('.track-name'),
-        countdownEl: row.querySelector('.track-countdown'),
-        rowEl: row,
-        revealedShown: false
-      };
-    });
-
-    let firstPass = true;
-    function renderTracklist() {
-      const now = Date.now();
-      rows.forEach(r => {
-        const t = r.track;
-        const isRevealed = IS_LOCAL_PREVIEW || t.permanentlyRevealed || (t.revealAt && now >= t.revealAt.getTime());
-
-        if (isRevealed) {
-          if (!r.revealedShown) {
-            const trackName = t.name || 'untitled';
-            r.nameEl.textContent = trackName;
-            r.nameEl.classList.add('revealed');
-            if (!firstPass) r.nameEl.classList.add('glow');
-            r.countdownEl.classList.add('fade-out');
-            r.revealedShown = true;
-            if (!firstPass) triggerTrackReveal(trackName, r.rowEl, t === albumRevealTrack);
-            r.nameEl.addEventListener('animationend', () => {
-              r.nameEl.classList.remove('glow');
-            }, { once: true });
-          }
-        } else {
-          const countdown = t.revealAt ? formatCountdown(t.revealAt.getTime() - now) : null;
-          r.countdownEl.textContent = countdown ? `reveals in ${countdown}` : '';
-        }
-      });
-      firstPass = false;
-    }
-
-    renderTracklist();
-    setInterval(renderTracklist, 1000);
-  }
+  setInterval(renderPhase, 60000);
 
   // About photo slideshow: poll the manifest for changes, but do not rebuild the
   // slideshow interval on every refresh. If a file was deleted, it should disappear
