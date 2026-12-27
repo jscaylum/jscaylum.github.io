@@ -1,0 +1,34 @@
+[
+  {
+    "name": "THOUGHTS ARE HELL",
+    "type": "album",
+    "year": "2026",
+    "releaseDate": "2026-10-10",
+    "spotifyUrl": "https://open.spotify.com/album/3KdB7DvQPcRqq89t8AJk0p",
+    "artUrl": "https://i.scdn.co/image/ab67616d0000b2734d9aa18e1034d60081ebe527"
+  },
+  {
+    "name": "butterfly",
+    "type": "single",
+    "year": "2026",
+    "releaseDate": "2026-08-29",
+    "spotifyUrl": "https://open.spotify.com/album/2cNZnYAmlyNH5FB2iyyP2u",
+    "artUrl": "https://i.scdn.co/image/ab67616d0000b273dbcd5ec4018339bb514cfe0d"
+  },
+  {
+    "name": "he loves me, not",
+    "type": "ep",
+    "year": "2026",
+    "releaseDate": "2026-06-30",
+    "spotifyUrl": "https://open.spotify.com/album/2e0mmLYWDDsZNATHF3r88L",
+    "artUrl": "https://i.scdn.co/image/ab67616d0000b273990de12a9a48a82c38e9c205"
+  },
+  {
+    "name": "isolation",
+    "type": "single",
+    "year": "2026",
+    "releaseDate": "2026-01-01",
+    "spotifyUrl": "https://open.spotify.com/album/2jRznAMUqY2sh58HAddAOI",
+    "artUrl": "https://i.scdn.co/image/ab67616d0000b27348b05d798cbfe0ab590d85f3"
+  }
+]

@@ -143,7 +143,7 @@ html:is([data-dream="rewind-pending"],[data-dream="open"]) #dreamSite{
   opacity:0;
   background:
     linear-gradient(150deg, rgba(35,15,73,.35), rgba(171,119,255,.12)),
-    url('dream-sky.jpg') 50% 52% / cover,
+    url('assets/bloom.webp') center / contain no-repeat,
     radial-gradient(ellipse at 50% 70%, #9c72d2, #2c1b57 68%, #130d2f);
   border:clamp(3px, .46vw, 7px) solid #c8a8ff;
   border-radius:50% 50% 5px 5px / 37% 37% 5px 5px;
@@ -178,7 +178,8 @@ html:is([data-dream="rewind-pending"],[data-dream="open"]) #dreamSite{
   background:
     radial-gradient(ellipse at 50% 48%, rgba(13,8,33,.27), transparent 70%),
     linear-gradient(0deg, rgba(9,4,25,.34), transparent 30%),
-    url('dream-sky.jpg') center / cover;
+    radial-gradient(ellipse 80% 26% at 80% 82%, #e7a2ce7a, transparent),
+    radial-gradient(ellipse 70% 33% at 30% 56%, #53309ca1, transparent);
   animation:dream-cloud-drift 19s ease-in-out infinite alternate paused;
 }
 

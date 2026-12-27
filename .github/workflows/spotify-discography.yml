@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '27 5 * * *'
+    - cron: '27 */6 * * *'
 
 concurrency:
   group: github-pages
@@ -18,8 +18,6 @@ jobs:
   build:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    outputs:
-      publish: ${{ steps.catalog.outputs.publish }}
     env:
       SITE_DIR: ${{ github.workspace }}/site
     steps:
@@ -33,11 +31,12 @@ jobs:
           mkdir -p "$SITE_DIR/gallery"
           cp \
             index.html \
+            site.css \
+            site.js \
             jscaylum-logo.png \
             spotify-logo.svg \
             dream.css \
             dream.js \
-            dream-sky.jpg \
             favicon-16x16.png \
             favicon-32x32.png \
             apple-touch-icon.png \
@@ -45,36 +44,23 @@ jobs:
             pwa-512x512.png \
             site.webmanifest \
             "$SITE_DIR/"
-          rsync -a --exclude='.*' --exclude='*.py' gallery/ "$SITE_DIR/gallery/"
+          rsync -a --exclude='.*' assets/ "$SITE_DIR/assets/"
+          python3 gallery/build_gallery_manifest.py
+          rsync -a --exclude='.*' --exclude='*.py' --exclude='__pycache__' gallery/ "$SITE_DIR/gallery/"
 
       - name: Sync Spotify catalog
-        id: catalog
         env:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
-        run: |
-          if [[ -z "$SPOTIFY_CLIENT_ID" && -z "$SPOTIFY_CLIENT_SECRET" ]]; then
-            echo 'Spotify credentials are missing. The site will use its built-in discography.'
-            if [[ "$GITHUB_EVENT_NAME" == 'schedule' ]]; then
-              exit 0
-            fi
-          elif [[ -z "$SPOTIFY_CLIENT_ID" || -z "$SPOTIFY_CLIENT_SECRET" ]]; then
-            echo 'Set both SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET in repository secrets.'
-            exit 1
-          else
-            python3 scripts/sync_spotify_discography.py "$SITE_DIR/discography.json"
-          fi
-          echo 'publish=true' >> "$GITHUB_OUTPUT"
+        run: python3 scripts/sync_spotify_discography.py "$SITE_DIR/discography.json"
 
       - name: Upload site
-        if: steps.catalog.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ env.SITE_DIR }}
 
   deploy:
     needs: build
-    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write

@@ -1,11 +1,11 @@
 {
-  "name": "jscaylum - Official Page",
-  "short_name": "jscaylum - Official Page",
+  "name": "jscaylum — official site",
+  "short_name": "jscaylum",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0e0c11",
-  "theme_color": "#0e0c11",
+  "background_color": "#100e1a",
+  "theme_color": "#100e1a",
   "icons": [
     {
       "src": "/pwa-192x192.png",

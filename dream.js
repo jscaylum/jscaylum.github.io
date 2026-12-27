@@ -19,17 +19,9 @@
   const isLocal = protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(hostname);
   const preview = isLocal && new URLSearchParams(search).toString() === 'dream=preview';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (preview) document.getElementById('promoOverlay')?.setAttribute('hidden', '');
 
   let firingTimer;
   let savedScroll = 0;
-  let sky;
-
-  function preloadSky() {
-    if (sky) return;
-    sky = new Image();
-    sky.src = 'dream-sky.jpg';
-  }
 
   function afterTransition(finish) {
     const value = parseFloat(duration);
@@ -92,7 +84,6 @@
   signal.addEventListener('click', () => {
     if (root.dataset.dream) return;
 
-    preloadSky();
     window.clearTimeout(firingTimer);
     signal.classList.remove('is-firing');
     // Restart the animation even when the previous burst is still visible.
@@ -124,7 +115,6 @@
   if (root.dataset.dream === 'rewind-pending') {
     savedScroll = window.dreamRewindScroll;
     delete window.dreamRewindScroll;
-    preloadSky();
     showScene('rewind-pending');
     window.requestAnimationFrame(() => window.requestAnimationFrame(leaveDream));
   }

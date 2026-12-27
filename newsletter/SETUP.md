@@ -43,28 +43,19 @@ The URL should end in `/exec`. Do not post it publicly with extra permissions or
 
 ## 3. Connect the website
 
-In `index.html`, find:
+The form in `index.html` with `id="signupForm"` already has an Apps Script
+URL in its `action` attribute. If your deployment URL differs, replace that
+value with the `/exec` URL from step 2 and republish the site.
 
-```js
-const SIGNUP_PROVIDER = 'formsubmit';
-```
+`site.js` reads the form's `action` and sends a POST with a JSON body
+(`{"email":"you@example.com"}`) and the content type `text/plain`. The browser
+uses `no-cors`, so it cannot read the Apps Script response. The site's
+confirmation only means the request was sent.
 
-Change it to:
-
-```js
-const SIGNUP_PROVIDER = 'googleSheets';
-```
-
-Then add this entry inside `SIGNUP_CONFIG`:
-
-```js
-googleSheets: {
-  endpoint: 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE',
-  payload: (email) => ({ email })
-},
-```
-
-For this provider, the browser cannot reliably read the cross-origin Apps Script response. The signup handler should use a simple form-style POST and show success after the request is sent. The current FormSubmit path can remain active until the Apps Script URL is ready.
+To test, submit the form with an email address you own that is new to the
+`Subscribers` tab. Check that a row appears with status `active`, then look
+for the welcome email in your inbox. Existing addresses won't get a second
+row or another welcome email.
 
 ## 4. Send a message with a photo
 
