@@ -60,6 +60,17 @@ function listeningLinks() {
   });
 }
 
+// Keep the artist's intentional capitals. Format lowercase titles for display only.
+function releaseTitle(name) {
+  const title = name.trim();
+  if (title !== title.toLowerCase()) return title;
+  return title.replace(/\p{L}[\p{L}\p{M}\p{N}'’]*/gu, (word, offset) => {
+    if (offset && offset + word.length < title.length &&
+        /^(a|an|and|as|at|but|by|for|from|in|nor|of|on|or|the|to|with)$/.test(word)) return word;
+    return word[0].toUpperCase() + word.slice(1);
+  });
+}
+
 // The markup doubles as a local preview and artwork fallback. A good sync
 // replaces the entire list, including any releases Spotify has removed.
 async function discography() {
@@ -72,11 +83,15 @@ async function discography() {
   if (!Array.isArray(releases)) return;
 
   const grid = select('#discoGrid');
-  const local = new Map([...grid.children].map(link => [link.href, link.querySelector('img').src]));
+  const links = [...grid.querySelectorAll('a')];
+  const local = new Map(links.map(link => [link.href, link.querySelector('img').src]));
+  const categories = new Map([
+    ['album', 'Albums'], ['ep', 'EPs'], ['single', 'Singles'], ['compilation', 'Compilations']
+  ]);
   const catalog = new Map();
   for (const release of releases) {
     if (!release || typeof release.name !== 'string' || !release.name.trim() ||
-        !['album', 'single', 'compilation', 'ep'].includes(release.type) ||
+        !categories.has(release.type) ||
         !/^\d{4}$/.test(release.year) ||
         !/^https:\/\/open\.spotify\.com\/album\/[a-z0-9]{22}$/i.test(release.spotifyUrl)) continue;
     if (!catalog.has(release.spotifyUrl)) catalog.set(release.spotifyUrl, release);
@@ -91,21 +106,34 @@ async function discography() {
     } else image.src = backup;
   }
 
+  // The hero always follows the latest release, independent of shelf order.
+  const newest = [...catalog.values()].sort((a, b) =>
+    String(b.releaseDate || b.year).localeCompare(String(a.releaseDate || a.year)));
   const items = document.createDocumentFragment();
-  for (const release of catalog.values()) {
-    const item = grid.firstElementChild.cloneNode(true);
-    item.href = release.spotifyUrl;
-    item.querySelector('strong').textContent = release.name;
-    item.querySelector('span').textContent = release.type + ' · ' + release.year;
-    artwork(item.querySelector('img'), release);
-    items.append(item);
+  for (const [type, label] of categories) {
+    const releasesOfType = newest.filter(release => release.type === type);
+    if (!releasesOfType.length) continue;
+    const group = document.createElement('div');
+    group.className = 'release-group';
+    const heading = document.createElement('h4');
+    heading.textContent = label;
+    group.append(heading);
+    for (const release of releasesOfType) {
+      const item = links[0].cloneNode(true);
+      item.href = release.spotifyUrl;
+      item.querySelector('strong').textContent = releaseTitle(release.name);
+      item.querySelector('span').textContent = release.year;
+      artwork(item.querySelector('img'), release);
+      group.append(item);
+    }
+    items.append(group);
   }
   grid.replaceChildren(items);
 
-  const latest = catalog.values().next().value;
+  const latest = newest[0];
   const album = catalog.get(select('#albumSpotify').href);
   const featured = select('.featured');
-  featured.querySelector('strong').textContent = latest.name;
+  featured.querySelector('strong').textContent = releaseTitle(latest.name);
   artwork(featured.querySelector('img'), latest);
   // The Apple link and 12 tracks are specific to the original album.
   if (latest !== album) {
@@ -120,10 +148,11 @@ async function discography() {
   select('.album').hidden = !album;
   if (album) {
     const title = select('#albumTitle');
-    if (album.name.toLowerCase() !== title.textContent.toLowerCase()) title.textContent = album.name;
+    const albumName = releaseTitle(album.name);
+    if (albumName !== title.textContent) title.textContent = albumName;
     const cover = select('.album-art img');
-    cover.alt = album.name + ' cover';
-    cover.parentElement.setAttribute('aria-label', 'Listen to ' + album.name);
+    cover.alt = albumName + ' cover';
+    cover.parentElement.setAttribute('aria-label', 'Listen to ' + albumName);
     artwork(cover, album);
     artwork(select('#listenDialog img'), album);
     const time = select('.album-info time');

@@ -33,6 +33,7 @@ jobs:
             index.html \
             site.css \
             site.js \
+            news.js \
             jscaylum-logo.png \
             spotify-logo.svg \
             dream.css \

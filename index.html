@@ -37,6 +37,7 @@
   </script>
   <script src="dream.js" defer onerror="delete document.documentElement.dataset.dream"></script>
   <script src="site.js" defer></script>
+  <script src="news.js" defer></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -68,6 +69,7 @@
         <a href="#top" class="brand" aria-label="jscaylum home"><svg aria-hidden="true"><use href="#saturn"/></svg></a>
         <button class="menu" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu" hidden><span></span><span></span></button>
         <div id="navLinks">
+          <a id="newsLink" href="#news" hidden>news</a>
           <a href="#music">music</a>
           <a href="#about">about</a>
           <a href="#merch">vinyl</a>
@@ -112,23 +114,25 @@
         <div class="hero-base">
           <a class="featured" href="#music">
             <img src="assets/covers/thoughts-are-hell.webp" width="58" height="58" alt="">
-            <span><span class="label">latest release</span><strong>thoughts are hell</strong></span>
+            <span><span class="label">latest release</span><strong>THOUGHTS ARE HELL</strong></span>
             <svg aria-hidden="true"><use href="#arrow"/></svg>
           </a>
           <a href="#music" class="scroll label">scroll <svg viewBox="0 0 12 32" aria-hidden="true"><path d="M6 0v30m-5-6 5 6 5-6" stroke="currentColor" fill="none"/></svg></a>
         </div>
       </section>
 
+      <section id="news" class="wrap" aria-label="News" hidden></section>
+
       <section id="music" aria-labelledby="albumTitle">
         <div class="wrap album">
           <div class="album-art">
-            <a href="https://open.spotify.com/album/3KdB7DvQPcRqq89t8AJk0p" target="_blank" rel="noopener" data-listen aria-label="Listen to thoughts are hell">
-              <img src="assets/covers/thoughts-are-hell.webp" alt="thoughts are hell album cover" width="1000" height="1000" loading="lazy">
+            <a href="https://open.spotify.com/album/3KdB7DvQPcRqq89t8AJk0p" target="_blank" rel="noopener" data-listen aria-label="Listen to THOUGHTS ARE HELL">
+              <img src="assets/covers/thoughts-are-hell.webp" alt="THOUGHTS ARE HELL album cover" width="1000" height="1000" loading="lazy">
             </a>
           </div>
           <div class="album-info">
             <div class="label"><svg aria-hidden="true"><use href="#spark"/></svg> album <span>·</span> <time datetime="2026-10-10">10 october 2026</time></div>
-            <h2 id="albumTitle">thoughts are <em>hell</em></h2>
+            <h2 id="albumTitle">THOUGHTS ARE <em>HELL</em></h2>
             <div class="services">
               <a id="albumSpotify" href="https://open.spotify.com/album/3KdB7DvQPcRqq89t8AJk0p" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#spotify"/></svg>Spotify</a>
               <a id="albumApple" href="https://music.apple.com/gb/album/thoughts-are-hell/6812517095" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg>Apple Music</a>
@@ -136,18 +140,18 @@
             <details id="tracklist">
               <summary>tracklist <span>12 songs</span></summary>
               <ol>
-                <li><a data-listen data-apple="6812517097" href="https://open.spotify.com/track/3BGdyjje0Qy1bnl3P5Kgkx" target="_blank" rel="noopener"><span>&lt;3 (intro)</span> <small>0:22</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
-                <li><a data-listen data-apple="6812517099" href="https://open.spotify.com/track/5Cpi4GqSEc57L9kSs6E5Lu" target="_blank" rel="noopener"><span>butterfly</span> <small>3:32</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
-                <li><a data-listen data-apple="6812517100" href="https://open.spotify.com/track/2GVbDIzE5yPYjkLVIu2kGH" target="_blank" rel="noopener"><span>i wanna be</span> <small>3:48</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
-                <li><a data-listen data-apple="6812517101" href="https://open.spotify.com/track/3zPIzGxaccdLUrtUsdRE10" target="_blank" rel="noopener"><span>keep it going</span> <small>3:15</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
-                <li><a data-listen data-apple="6812517102" href="https://open.spotify.com/track/4t2NEriwnVVMjvSbqNMQ4k" target="_blank" rel="noopener"><span>lonely</span> <small>3:45</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
-                <li><a data-listen data-apple="6812517103" href="https://open.spotify.com/track/37J4otvr4w4GAi7DQymD9U" target="_blank" rel="noopener"><span>make me worse (interlude)</span> <small>2:26</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
-                <li><a data-listen data-apple="6812517104" href="https://open.spotify.com/track/7raOcUvKZU2F31waeybBEa" target="_blank" rel="noopener"><span>thoughts are hell</span> <small>4:06</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
-                <li><a data-listen data-apple="6812517105" href="https://open.spotify.com/track/5tgYNZBwm3g7O6pHl6WLkI" target="_blank" rel="noopener"><span>mask</span> <small>2:34</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
-                <li><a data-listen data-apple="6812517106" href="https://open.spotify.com/track/1kEEPDmHv5kTM30QbMhQue" target="_blank" rel="noopener"><span>missing me</span> <small>2:44</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
-                <li><a data-listen data-apple="6812517107" href="https://open.spotify.com/track/6CNMWj7LVG74Dj0D9b944e" target="_blank" rel="noopener"><span>wish you were here</span> <small>3:20</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
-                <li><a data-listen data-apple="6812517108" href="https://open.spotify.com/track/3FK4t11HtIDYc8GriUYyfd" target="_blank" rel="noopener"><span>losing my mind</span> <small>4:10</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
-                <li><a data-listen data-apple="6812517109" href="https://open.spotify.com/track/2aJb3gsNClf0JVrotn7adz" target="_blank" rel="noopener"><span>another world</span> <small>3:37</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
+                <li><a data-listen data-apple="6812517097" href="https://open.spotify.com/track/3BGdyjje0Qy1bnl3P5Kgkx" target="_blank" rel="noopener"><span>&lt;3 (Intro)</span> <small>0:22</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
+                <li><a data-listen data-apple="6812517099" href="https://open.spotify.com/track/5Cpi4GqSEc57L9kSs6E5Lu" target="_blank" rel="noopener"><span>Butterfly</span> <small>3:32</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
+                <li><a data-listen data-apple="6812517100" href="https://open.spotify.com/track/2GVbDIzE5yPYjkLVIu2kGH" target="_blank" rel="noopener"><span>I Wanna Be</span> <small>3:48</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
+                <li><a data-listen data-apple="6812517101" href="https://open.spotify.com/track/3zPIzGxaccdLUrtUsdRE10" target="_blank" rel="noopener"><span>Keep It Going</span> <small>3:15</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
+                <li><a data-listen data-apple="6812517102" href="https://open.spotify.com/track/4t2NEriwnVVMjvSbqNMQ4k" target="_blank" rel="noopener"><span>Lonely</span> <small>3:45</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
+                <li><a data-listen data-apple="6812517103" href="https://open.spotify.com/track/37J4otvr4w4GAi7DQymD9U" target="_blank" rel="noopener"><span>Make Me Worse (Interlude)</span> <small>2:26</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
+                <li><a data-listen data-apple="6812517104" href="https://open.spotify.com/track/7raOcUvKZU2F31waeybBEa" target="_blank" rel="noopener"><span>Thoughts Are Hell</span> <small>4:06</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
+                <li><a data-listen data-apple="6812517105" href="https://open.spotify.com/track/5tgYNZBwm3g7O6pHl6WLkI" target="_blank" rel="noopener"><span>Mask</span> <small>2:34</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
+                <li><a data-listen data-apple="6812517106" href="https://open.spotify.com/track/1kEEPDmHv5kTM30QbMhQue" target="_blank" rel="noopener"><span>Missing Me</span> <small>2:44</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
+                <li><a data-listen data-apple="6812517107" href="https://open.spotify.com/track/6CNMWj7LVG74Dj0D9b944e" target="_blank" rel="noopener"><span>Wish You Were Here</span> <small>3:20</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
+                <li><a data-listen data-apple="6812517108" href="https://open.spotify.com/track/3FK4t11HtIDYc8GriUYyfd" target="_blank" rel="noopener"><span>Losing My Mind</span> <small>4:10</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
+                <li><a data-listen data-apple="6812517109" href="https://open.spotify.com/track/2aJb3gsNClf0JVrotn7adz" target="_blank" rel="noopener"><span>Another World</span> <small>3:37</small> <svg aria-hidden="true"><use href="#play"/></svg></a></li>
               </ol>
             </details>
           </div>
@@ -158,30 +162,39 @@
             <a href="https://open.spotify.com/artist/2kHjMhwByukNuZ6H170BGP" class="artist-link" aria-label="View jscaylum on Spotify" target="_blank" rel="noopener"><img src="spotify-logo.svg" width="94" height="26" alt="Spotify"> <svg aria-hidden="true"><use href="#out"/></svg></a>
           </div>
           <div id="discoGrid">
-            <a href="https://open.spotify.com/album/3KdB7DvQPcRqq89t8AJk0p" target="_blank" rel="noopener">
-              <img src="assets/covers/thoughts-are-hell.webp" alt="" width="1000" height="1000" loading="lazy">
-              <strong>THOUGHTS ARE HELL</strong>
-              <span>album · 2026</span>
-              <svg aria-hidden="true"><use href="#out"/></svg>
-            </a>
-            <a href="https://open.spotify.com/album/2cNZnYAmlyNH5FB2iyyP2u" target="_blank" rel="noopener">
-              <img src="assets/covers/butterfly.webp" alt="" width="632" height="632" loading="lazy">
-              <strong>butterfly</strong>
-              <span>single · 2026</span>
-              <svg aria-hidden="true"><use href="#out"/></svg>
-            </a>
-            <a href="https://open.spotify.com/album/2e0mmLYWDDsZNATHF3r88L" target="_blank" rel="noopener">
-              <img src="assets/covers/he-loves-me-not.webp" alt="" width="632" height="632" loading="lazy">
-              <strong>he loves me, not</strong>
-              <span>ep · 2026</span>
-              <svg aria-hidden="true"><use href="#out"/></svg>
-            </a>
-            <a href="https://open.spotify.com/album/2jRznAMUqY2sh58HAddAOI" target="_blank" rel="noopener">
-              <img src="assets/covers/isolation.webp" alt="" width="632" height="632" loading="lazy">
-              <strong>isolation</strong>
-              <span>single · 2026</span>
-              <svg aria-hidden="true"><use href="#out"/></svg>
-            </a>
+            <div class="release-group">
+              <h4>Albums</h4>
+              <a href="https://open.spotify.com/album/3KdB7DvQPcRqq89t8AJk0p" target="_blank" rel="noopener">
+                <img src="assets/covers/thoughts-are-hell.webp" alt="" width="1000" height="1000" loading="lazy">
+                <strong>THOUGHTS ARE HELL</strong>
+                <span>2026</span>
+                <svg aria-hidden="true"><use href="#out"/></svg>
+              </a>
+            </div>
+            <div class="release-group">
+              <h4>EPs</h4>
+              <a href="https://open.spotify.com/album/2e0mmLYWDDsZNATHF3r88L" target="_blank" rel="noopener">
+                <img src="assets/covers/he-loves-me-not.webp" alt="" width="632" height="632" loading="lazy">
+                <strong>He Loves Me, Not</strong>
+                <span>2026</span>
+                <svg aria-hidden="true"><use href="#out"/></svg>
+              </a>
+            </div>
+            <div class="release-group">
+              <h4>Singles</h4>
+              <a href="https://open.spotify.com/album/2cNZnYAmlyNH5FB2iyyP2u" target="_blank" rel="noopener">
+                <img src="assets/covers/butterfly.webp" alt="" width="632" height="632" loading="lazy">
+                <strong>Butterfly</strong>
+                <span>2026</span>
+                <svg aria-hidden="true"><use href="#out"/></svg>
+              </a>
+              <a href="https://open.spotify.com/album/2jRznAMUqY2sh58HAddAOI" target="_blank" rel="noopener">
+                <img src="assets/covers/isolation.webp" alt="" width="632" height="632" loading="lazy">
+                <strong>Isolation</strong>
+                <span>2026</span>
+                <svg aria-hidden="true"><use href="#out"/></svg>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -272,7 +285,7 @@
     <dialog id="listenDialog" aria-labelledby="listenTitle">
       <form method="dialog"><button aria-label="Close" class="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></form>
       <img src="assets/covers/thoughts-are-hell.webp" width="152" height="152" loading="lazy" alt="">
-      <h2 id="listenTitle">thoughts are hell</h2>
+      <h2 id="listenTitle">THOUGHTS ARE HELL</h2>
       <p>jscaylum</p>
       <a id="spotifyLink" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#spotify"/></svg>Spotify<svg aria-hidden="true"><use href="#out"/></svg></a>
       <a id="appleLink" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg>Apple Music<svg aria-hidden="true"><use href="#out"/></svg></a>
