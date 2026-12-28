@@ -60,17 +60,7 @@ function listeningLinks() {
   });
 }
 
-// Keep the artist's intentional capitals. Format lowercase titles for display only.
-function releaseTitle(name) {
-  const title = name.trim();
-  if (title !== title.toLowerCase()) return title;
-  return title.replace(/\p{L}[\p{L}\p{M}\p{N}'’]*/gu, (word, offset) => {
-    if (offset && offset + word.length < title.length &&
-        /^(a|an|and|as|at|but|by|for|from|in|nor|of|on|or|the|to|with)$/.test(word)) return word;
-    return word[0].toUpperCase() + word.slice(1);
-  });
-}
-
+// Titles keep the exact casing supplied by Spotify.
 // The markup doubles as a local preview and artwork fallback. A good sync
 // replaces the entire list, including any releases Spotify has removed.
 async function discography() {
@@ -121,7 +111,7 @@ async function discography() {
     for (const release of releasesOfType) {
       const item = links[0].cloneNode(true);
       item.href = release.spotifyUrl;
-      item.querySelector('strong').textContent = releaseTitle(release.name);
+      item.querySelector('strong').textContent = release.name;
       item.querySelector('span').textContent = release.year;
       artwork(item.querySelector('img'), release);
       group.append(item);
@@ -133,7 +123,7 @@ async function discography() {
   const latest = newest[0];
   const album = catalog.get(select('#albumSpotify').href);
   const featured = select('.featured');
-  featured.querySelector('strong').textContent = releaseTitle(latest.name);
+  featured.querySelector('strong').textContent = latest.name;
   artwork(featured.querySelector('img'), latest);
   // The Apple link and 12 tracks are specific to the original album.
   if (latest !== album) {
@@ -148,7 +138,7 @@ async function discography() {
   select('.album').hidden = !album;
   if (album) {
     const title = select('#albumTitle');
-    const albumName = releaseTitle(album.name);
+    const albumName = album.name;
     if (albumName !== title.textContent) title.textContent = albumName;
     const cover = select('.album-art img');
     cover.alt = albumName + ' cover';
